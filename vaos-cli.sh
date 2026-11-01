@@ -1,0 +1,181 @@
+#!/bin/sh
+# vaos-cli.sh — VAOS repository CLI: provides agent tools & skills, inspects repo health.
+# Commands: inspect | tools | skills | test | help
+# Entry pattern: <id>-cli.sh | POSIX-sh portable (vaos-portable-cli.sh style).
+
+set -u
+
+VAOS_REPO="$(CDPATH= cd "$(dirname "$0")" && pwd)"
+PORTABLE="$VAOS_REPO/vaos-portable"
+TOOLS_DIR="$PORTABLE/vaos-common-tools/tools"
+BASE_TOOLS="$PORTABLE/vaos-common-tools/base-tools.yaml"
+SKILLS_DIR="$PORTABLE/vaos-common-skills"
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+out() { printf '%b\n' "$*"; }
+
+usage() {
+  cat <<EOF
+${GREEN}vaos-cli${NC} — VAOS repository CLI
+
+Usage: $(basename "$0") <command>
+
+Commands:
+  inspect   Inspect repo structure + tool registry consistency; shows OK when healthy
+  tools     List agent tools registered in base-tools.yaml (with file status)
+  skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
+  test      Run tool selftest suites (kstar-tests + glagol selftest)
+  help      Show this help
+
+Repo: $VAOS_REPO
+EOF
+}
+
+# ---- inspect ----
+cmd_inspect() {
+  FAIL=0
+  out "${YELLOW}[inspect]${NC} structure + registry consistency..."
+
+  ok()   { out "  ${GREEN}OK  ${NC} $1"; }
+  miss() { out "  ${RED}MISS${NC} $1"; FAIL=1; }
+
+  # 1. repo essentials
+  for f in LICENSE README.md; do
+    if [ -f "$VAOS_REPO/$f" ]; then ok "$f"; else miss "$f"; fi
+  done
+
+  # 2. portable bundle entrypoints
+  for f in vaos-portable/vaos-portable-cli.sh vaos-portable/vaos-portable-install.sh vaos-portable/vaos-portable-registry/registry.yaml; do
+    if [ -f "$VAOS_REPO/$f" ]; then ok "$f"; else miss "$f"; fi
+  done
+
+  # 3. every tool registered in base-tools.yaml must exist on disk
+  if [ ! -f "$BASE_TOOLS" ]; then
+    miss "vaos-common-tools/base-tools.yaml"
+  else
+    ok "vaos-common-tools/base-tools.yaml"
+    TOTAL=0; PRESENT=0
+    # entry paths are relative to vaos-common-tools/
+    for entry in $(sed -n 's/^ *entry: *//p' "$BASE_TOOLS"); do
+      TOTAL=$((TOTAL + 1))
+      if [ -f "$PORTABLE/vaos-common-tools/$entry" ]; then
+        PRESENT=$((PRESENT + 1))
+      else
+        miss "registered tool file: $entry"
+      fi
+    done
+    if [ "$TOTAL" -gt 0 ] && [ "$PRESENT" -eq "$TOTAL" ]; then
+      ok "base-tools.yaml: $PRESENT/$TOTAL registered tool files present"
+    fi
+  fi
+
+  # 4. every agent skill must carry SKILL.md
+  if [ -d "$SKILLS_DIR" ]; then
+    SKILLS=0; GOOD=0
+    for d in "$SKILLS_DIR"/*/; do
+      [ -d "$d" ] || continue
+      SKILLS=$((SKILLS + 1))
+      SDIR="${d%/}"; SDIR="${SDIR##*/}"
+      if [ -f "$d/SKILL.md" ]; then
+        GOOD=$((GOOD + 1))
+      else
+        miss "skill SKILL.md: $SDIR"
+      fi
+    done
+    if [ "$SKILLS" -gt 0 ] && [ "$GOOD" -eq "$SKILLS" ]; then
+      ok "vaos-common-skills: $GOOD/$SKILLS skills with SKILL.md"
+    else
+      [ "$SKILLS" -gt 0 ] || miss "vaos-common-skills/ has no skills"
+    fi
+  else
+    miss "vaos-common-skills/"
+  fi
+
+  if [ "$FAIL" -eq 0 ]; then
+    out "${GREEN}[inspect] OK${NC} vaos repo healthy (structure + registry consistent)"
+    return 0
+  fi
+  out "${RED}[inspect] FAIL${NC} see MISS lines above"
+  return 1
+}
+
+# ---- tools ----
+cmd_tools() {
+  if [ ! -f "$BASE_TOOLS" ]; then
+    out "${RED}[tools]${NC} not found: $BASE_TOOLS" >&2
+    return 1
+  fi
+  out "${GREEN}[tools]${NC} registered in base-tools.yaml:"
+  awk -v toolsdir="$PORTABLE/vaos-common-tools" '
+    /^ *- identity:/ { id = $NF }
+    /^ *entry:/ {
+      entry = $NF
+      cmd = "test -f \"" toolsdir "/" entry "\" && echo yes || echo no"
+      cmd | getline present; close(cmd)
+      if (present == "yes") status = "OK  "; else status = "MISS"
+      printf "  %s %s -> %s\n", status, id, entry
+      n++
+    }
+    END { printf "%d tool(s)\n", n }key:
+  ' "$BASE_TOOLS"
+}
+
+# ---- skills ----
+cmd_skills() {
+  if [ ! -d "$SKILLS_DIR" ]; then
+    out "${RED}[skills]${NC} not found: $SKILLS_DIR" >&2
+    return 1
+  fi
+  out "${GREEN}[skills]${NC} agent skills under vaos-common-skills/:"
+  COUNT=0
+  for d in "$SKILLS_DIR"/*/; do
+    [ -d "$d" ] || continue
+    COUNT=$((COUNT + 1))
+    SDIR="${d%/}"; SDIR="${SDIR##*/}"
+    if [ -f "$d/SKILL.md" ]; then
+      NAME="$(sed -n 's/^name: *//p' "$d/SKILL.md" | head -1)"
+      out "  OK   $SDIR  ${NAME:-}"
+    else
+      out "  ${RED}MISS${NC} $SDIR (no SKILL.md)"
+    fi
+  done
+  out "$COUNT skill(s)"
+}
+
+# ---- test ----
+cmd_test() {
+  FAIL=0
+  out "${YELLOW}[test]${NC} selftest suites..."
+  if sh "$TOOLS_DIR/kstar-tests.sh"; then
+    out "  ${GREEN}OK  ${NC} kstar-tests.sh"
+  else
+    out "  ${RED}FAIL${NC} kstar-tests.sh"; FAIL=1
+  fi
+  if sh "$TOOLS_DIR/glagol.sh" selftest >/dev/null; then
+    out "  ${GREEN}OK  ${NC} glagol.sh selftest"
+  else
+    out "  ${RED}FAIL${NC} glagol.sh selftest"; FAIL=1
+  fi
+  if [ "$FAIL" -eq 0 ]; then
+    out "${GREEN}[test] OK${NC} all suites pass"
+    return 0
+  fi
+  out "${RED}[test] FAIL${NC} see FAIL lines above"
+  return 1
+}
+
+# --- dispatch ---
+COMMAND="${1:-}"
+case "$COMMAND" in
+  inspect)         cmd_inspect ;;
+  tools)           cmd_tools ;;
+  skills)          cmd_skills ;;
+  test)            cmd_test ;;
+  help|--help|-h)  usage ;;
+  '')              usage >&2; exit 1 ;;
+  *)  out "${RED}Unknown command:${NC} $COMMAND" >&2; usage >&2; exit 1 ;;
+esac
