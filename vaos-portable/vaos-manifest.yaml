@@ -55,6 +55,7 @@ structure:
       formalism: vaos-formalism
       declarative_defs: vaos-base-declarative-definitions
       abstract_loader: vaos-abstract-loader
+      package_formalism: vaos-package-formalism
     common_lib: vaos-common-installers/vaos-common-lib.sh
     registry:   vaos-portable-registry/registry.yaml
     cli:        vaos-portable-cli.sh
@@ -75,6 +76,8 @@ components:
     - va-base-declarative-definitions
   abstract-loader:
     - va-abstract-loader
+  package-formalism:
+    - va-package-formalism
   skills:
     - va-base
     - va-skill-creator
@@ -107,6 +110,7 @@ entry_points:
   formalism: vaos-formalism/formalism-check.sh
   declarative-definitions: vaos-base-declarative-definitions/declarative-definitions-check.sh
   abstract-loader: vaos-abstract-loader/abstract-loader-check.sh
+  package-formalism: vaos-package-formalism/package-formalism-check.sh
   skill_loader: vaos-common-tools/tools/va-skill-loader.sh
   pipeline_runner: vaos-common-runners/runners/va-pipeline-runner.sh
   pattern-linear:   vaos-common-patterns/scanners/va-linear-scan.sh

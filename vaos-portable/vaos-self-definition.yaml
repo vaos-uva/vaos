@@ -29,6 +29,7 @@ common:
   formalism_dir: vaos-formalism
   declarative_defs: vaos-base-declarative-definitions
   abstract_loader: vaos-abstract-loader
+  package_formalism: vaos-package-formalism
   common_lib: vaos-common-installers/vaos-common-lib.sh
 
 components:
@@ -40,6 +41,8 @@ components:
     - va-base-declarative-definitions
   abstract-loader:
     - va-abstract-loader
+  package-formalism:
+    - va-package-formalism
   skills:
     - va-base
     - va-skill-creator

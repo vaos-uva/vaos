@@ -53,6 +53,19 @@ declarative-definitions:
       - vaos-base-declarative-definitions/declarative-definitions.yaml
       - vaos-base-declarative-definitions/declarative-definitions-check.sh
 
+package-formalism:
+  va-package-formalism:
+    identity: va-package-formalism
+    description: Packages-as-lambda-terms formalism (λ · requires → provides).
+    path: vaos-package-formalism/package-formalism.yaml
+    executable: vaos-package-formalism/package-formalism-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: package-formalism
+    files:
+      - vaos-package-formalism/package-formalism.yaml
+      - vaos-package-formalism/package-formalism-check.sh
+
 abstract-loader:
   va-abstract-loader:
     identity: va-abstract-loader
@@ -68,6 +81,17 @@ abstract-loader:
       - vaos-abstract-loader/abstract-loader-check.sh
 
 packages:
+  va-package-formalism:
+    identity: va-package-formalism
+    description: Packages-as-lambda-terms formalism (λ · requires → provides).
+    version: "1.0.0"
+    kind: package
+    requires: []
+    files:
+      - vaos-package-formalism/package.yaml
+      - vaos-package-formalism/package-formalism.yaml
+      - vaos-package-formalism/package-formalism-check.sh
+
   va-portable:
     identity: va-portable
     description: "VAOS Portable distribution bundle (entry CLIs + configs + packages checker)."
@@ -78,7 +102,7 @@ packages:
     requires:
       - va-foundation
       - va-formalism
-      - va-declarative-defs
+      - va-declarative-definitions
       - va-skills
       - va-tools
       - va-runners
@@ -390,6 +414,10 @@ schemas:
     identity: declarative-definitions-schema
     path: vaos-common-schemas/declarative-definitions-schema.yaml
     validation: base declarative definitions (va-base-declarative-definitions)
+  package-formalism-schema:
+    identity: package-formalism-schema
+    path: vaos-common-schemas/package-formalism-schema.yaml
+    validation: package-formalism (packages as lambda terms)
 
 templates:
   domain-definition:

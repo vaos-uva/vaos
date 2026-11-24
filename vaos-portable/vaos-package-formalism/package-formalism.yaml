@@ -1,0 +1,64 @@
+$schema: "vaos://schemas/package-formalism-schema"
+apiVersion: vaos-portable/v1
+kind: PackageFormalism
+metadata:
+  id: va-package-formalism
+  name: va-package-formalism
+  version: "1.0.0"
+  layer: COMPONENTS
+  domain: package-formalism
+  owner: Senior.Anatoly
+  status: defined
+spec:
+  lambda_terms:
+    - package_id: va-portable
+      lambda: "λp · (p.requires → p.provides)"
+      note: "the distribution bundle is a function over its requirements"
+    - package_id: va-foundation
+      lambda: "λp · (p.requires → p.provides)"
+      note: "the foundation grounds the formal layer below it"
+    - package_id: va-formalism
+      lambda: "λp · (p.requires → p.provides)"
+      note: "formalism is derived notation over the foundation"
+    - package_id: va-declarative-libs
+      lambda: "λp · (p.requires → p.provides)"
+      note: "declarative libs are derived formalisms"
+    - package_id: va-declarative-definitions
+      lambda: "λp · (p.requires → p.provides)"
+      note: "base declarative items are declarative-only"
+    - package_id: va-abstract-loader
+      lambda: "λp · (p.requires → p.provides)"
+      note: "the loader binds declarations into ctx"
+    - package_id: va-rules
+      lambda: "λp · (p.requires → p.provides)"
+      note: "rules are calculable formal entities"
+    - package_id: va-skills
+      lambda: "λp · (p.requires → p.provides)"
+      note: "skills route over rules"
+    - package_id: va-tools
+      lambda: "λp · (p.requires → p.provides)"
+      note: "tools execute over skills"
+    - package_id: va-runners
+      lambda: "λp · (p.requires → p.provides)"
+      note: "runners sequence over tools"
+    - package_id: va-schemas
+      lambda: "λp · (p.requires → p.provides)"
+      note: "schemas validate the formal boundaries"
+    - package_id: va-specs
+      lambda: "λp · (p.requires → p.provides)"
+      note: "specs document the kernel"
+    - package_id: va-standards
+      lambda: "λp · (p.requires → p.provides)"
+      note: "standards constrain ids and notation"
+    - package_id: va-templates
+      lambda: "λp · (p.requires → p.provides)"
+      note: "templates materialize declarative items"
+    - package_id: va-patterns
+      lambda: "λp · (p.requires → p.provides)"
+      note: "patterns scan formalized artifacts"
+    - package_id: va-installers
+      lambda: "λp · (p.requires → p.provides)"
+      note: "installers deploy formalized artifacts"
+    - package_id: va-registry
+      lambda: "λp · (p.requires → p.provides)"
+      note: "the registry indexes formalized artifacts"

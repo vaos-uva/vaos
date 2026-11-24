@@ -1,0 +1,15 @@
+# Package: va-package-formalism — package manifest (module: split-to-packages)
+id: va-package-formalism
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: package-formalism
+description: "Packages-as-lambda-terms formalism (λ · requires → provides)."
+provides:
+  - va-package-formalism
+requires: []
+files:
+  - vaos-package-formalism/package.yaml
+  - vaos-package-formalism/package-formalism.yaml
+  - vaos-package-formalism/package-formalism-check.sh

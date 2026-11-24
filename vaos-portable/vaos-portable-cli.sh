@@ -36,6 +36,7 @@ Commands:
   packages          Verify the vaos-portable package split (17 packages, deps, coverage)
   declarations      Verify the base declarative definitions (declarative-only items, no formal defs)
   abstract-loader  Verify the abstract loader (.load(declarations) -> ctx)
+  package-formalism Verify the packages-as-lambda-terms formalism (λ · requires → provides)
   check              Scan .yaml files for \$schema ref to .schema.yaml
   validate           Validate .yaml files against their JSON Schema
   schema             Show schema requirements
@@ -119,6 +120,11 @@ cmd_abstract_loader() {
   sh "$PORTABLE_ROOT/vaos-abstract-loader/abstract-loader-check.sh" "${1:-all}"
 }
 
+cmd_package_formalism() {
+  out "${GREEN}[package-formalism]${NC} va-package-formalism — packages as lambda terms (λ · requires → provides)"
+  sh "$PORTABLE_ROOT/vaos-package-formalism/package-formalism-check.sh" "${1:-all}"
+}
+
 cmd_check() {
   out "${YELLOW}[check]${NC} Scanning .yaml files for \$schema refs..."
   TMP="$PORTABLE_ROOT/.vaos-cli-yaml-list.tmp"
@@ -194,6 +200,7 @@ case "$COMMAND" in
   packages)          shift; cmd_packages "${1:-all}" ;;
   declarations)      shift; cmd_declarations "${1:-all}" ;;
   abstract-loader)    shift; cmd_abstract_loader "${1:-all}" ;;
+  package-formalism)  shift; cmd_package_formalism "${1:-all}" ;;
   check)             cmd_check ;;
   validate)          cmd_validate ;;
   schema)            cmd_schema ;;

@@ -40,6 +40,7 @@ Commands:
   packages   Verify the vaos-portable package split (17 packages, deps, coverage)
   declarations Verify the base declarative definitions (declarative-only items, no formal defs)
   abstract-loader Verify the abstract loader (.load(declarations) -> ctx)
+  package-formalism Verify the packages-as-lambda-terms formalism (λ · requires → provides)
   tools     List agent tools registered in base-tools.yaml (with file status)
   skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
   test      Run tool selftest suites (kstar-tests + glagol selftest)
@@ -162,6 +163,17 @@ cmd_inspect() {
     miss "vaos-abstract-loader/abstract-loader.sh"
   fi
 
+  # 9. packages-as-lambda-terms
+  if [ -f "$PORTABLE/vaos-package-formalism/package-formalism.yaml" ] && [ -f "$PORTABLE/vaos-package-formalism/package-formalism-check.sh" ]; then
+    if sh "$PORTABLE/vaos-package-formalism/package-formalism-check.sh" >/dev/null 2>&1; then
+      ok "vaos-package-formalism: packages-as-lambda-terms valid (17 lambda terms)"
+    else
+      miss "vaos-package-formalism: package-formalism-check.sh failed (run: ./vaos-cli.sh package-formalism)"
+    fi
+  else
+    miss "vaos-package-formalism/package-formalism.yaml"
+  fi
+
   if [ "$FAIL" -eq 0 ]; then
     out "${GREEN}[inspect] OK${NC} vaos repo healthy (structure + registry consistent)"
     return 0
@@ -263,6 +275,16 @@ cmd_abstract_loader() {
   sh "$ABSTRACT_LOADER_CHECK" "${1:-all}"
 }
 
+# ---- package formalism ----
+cmd_package_formalism() {
+  if [ ! -f "$PORTABLE/vaos-package-formalism/package-formalism-check.sh" ]; then
+    out "${RED}[package-formalism]${NC} not found: $PORTABLE/vaos-package-formalism/package-formalism-check.sh" >&2
+    return 1
+  fi
+  out "${GREEN}[package-formalism]${NC} va-package-formalism — packages as lambda terms (λ · requires → provides)"
+  sh "$PORTABLE/vaos-package-formalism/package-formalism-check.sh" "${1:-all}"
+}
+
 # ---- test ----
 cmd_test() {
   FAIL=0
@@ -294,6 +316,7 @@ case "$COMMAND" in
   packages)        shift; cmd_packages "${1:-all}" ;;
   declarations)    shift; cmd_declarations "${1:-all}" ;;
   abstract-loader)  shift; cmd_abstract_loader "${1:-all}" ;;
+  package-formalism) shift; cmd_package_formalism "${1:-all}" ;;
   tools)           cmd_tools ;;
   skills)          cmd_skills ;;
   test)            cmd_test ;;
