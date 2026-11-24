@@ -97,6 +97,18 @@ rules:
     verify_on_commit: true
     authority: Senior.Natasha
 
+  - id: r13
+    name: persist-runtime-sh-calculable-unicode
+    rule: "Persisted rules MUST be calculable (deterministic/computable), formal (symbolic + unicode-compliant notation), and executed at runtime via POSIX sh (.sh) — never .bash"
+    enforcement: runtime-check
+    requirements:
+      - rules_calculable: true
+      - rules_formal_symbolic_unicode: true
+      - runtime_extension_sh: true
+      - runtime_not_bash: true
+    applies_to: ["rules", "runtime-scripts", "persisted-artifacts"]
+    severity: P1
+
 validation_checklist:
   - "Unit-based output"
   - "Every entity prints with its unique id (r08)"

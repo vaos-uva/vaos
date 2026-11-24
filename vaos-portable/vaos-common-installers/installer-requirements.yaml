@@ -1,5 +1,5 @@
 # VAOS Installer Requirements Specification
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 
 id: vaos-installers-requirements
 version: "1.1.0"
@@ -213,7 +213,7 @@ entry_points:
   base_shell: |
     #!/usr/bin/env bash
     set -euo pipefail
-    
+
   env_setup: |
     VAOS_ROOT="${VAOS_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
     export VAOS_ROOT

@@ -1,4 +1,4 @@
-$schema: "https://ozco.theavagroup.com/schemas/vaos-pattern-definitions.schema.yaml"
+$schema: "https://ozco.TheUvaGroup.com/schemas/vaos-pattern-definitions.schema.yaml"
 apiVersion: vaos-portable/v1
 kind: PatternDefinitions
 id: va-pattern-definitions

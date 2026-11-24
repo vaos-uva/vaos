@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # vaos-runtime-manager.sh - VAOS Runtime Manager
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 # Manages BASE runtimes: bun, sh, pnpm, uv
 set -euo pipefail
 
@@ -20,7 +20,7 @@ info() { echo -e "${BLUE}[INFO]${NC} $1"; }
 usage() {
   cat <<EOF
 ${GREEN}VAOS Runtime Manager${NC}
-VAOS / TheAvaGroup
+VAOS / TheUvaGroup
 
 Usage: $(basename "$0") <command> [runtime] [script] [--help]
 
@@ -85,7 +85,7 @@ declare -A RUNTIME_TYPE=(
 
 cmd_check() {
   local runtime="${1:-}"
-  
+
   if [ -n "$runtime" ]; then
     check_runtime "$runtime"
   else
@@ -99,7 +99,7 @@ check_runtime() {
   local runtime="$1"
   local cmd="${RUNTIME_CMDS[$runtime]}"
   local rtype="${RUNTIME_TYPE[$runtime]}"
-  
+
   if eval "$cmd" >/dev/null 2>&1; then
     local version=$(eval "$cmd" 2>/dev/null | head -1)
     echo -e "${GREEN}✓${NC} $runtime ($rtype): $version"
@@ -112,23 +112,23 @@ check_runtime() {
 
 cmd_install() {
   local runtime="${1:-}"
-  
+
   if [ -z "$runtime" ]; then
     error "Runtime not specified. Usage: $(basename "$0") install <runtime>"
   fi
-  
+
   if [ -z "${RUNTIME_INSTALL[$runtime]:-}" ]; then
     error "Unknown runtime: $runtime"
   fi
-  
+
   info "Installing $runtime..."
   local install_cmd="${RUNTIME_INSTALL[$runtime]}"
-  
+
   if [ "$install_cmd" = "echo 'System shell required'" ]; then
     warn "sh is a system runtime - use system package manager"
     return 1
   fi
-  
+
   eval "$install_cmd"
   info "$runtime installation complete"
 }
@@ -150,30 +150,30 @@ cmd_run() {
   local script="$1"
   shift
   local args="$@"
-  
+
   if [ -z "$runtime" ] || [ -z "$script" ]; then
     error "Usage: $(basename "$0") run <runtime> <script> [args...]"
   fi
-  
+
   local exec_cmd="${RUNTIME_EXEC[$runtime]}"
-  
+
   if ! command -v "$runtime" >/dev/null 2>&1; then
     error "$runtime not found. Run '$(basename "$0") install $runtime' first"
   fi
-  
+
   info "Executing: $runtime $script $args"
   $exec_cmd "$script" $args
 }
 
 cmd_version() {
   echo "VAOS Runtime Manager v1.1.0"
-  echo "VAOS / TheAvaGroup"
+  echo "VAOS / TheUvaGroup"
 }
 
 cmd_self_check() {
   info "Running self-diagnostic..."
   local errors=0
-  
+
   local self_path="${BASH_SOURCE[0]}"
   if [ -f "$self_path" ] && [ -x "$self_path" ]; then
     echo -e "${GREEN}✓${NC} Self: executable"
@@ -181,13 +181,13 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} Self: not found or not executable"
     ((errors++))
   fi
-  
+
   if [ -n "$VAOS_ROOT" ] && [ -d "$VAOS_ROOT" ]; then
     echo -e "${GREEN}✓${NC} VAOS_ROOT: $VAOS_ROOT"
   else
     echo -e "${YELLOW}!${NC} VAOS_ROOT: not set or invalid"
   fi
-  
+
   for r in bun sh pnpm uv; do
     if command -v $r >/dev/null 2>&1; then
       echo -e "${GREEN}✓${NC} $r: available"
@@ -195,7 +195,7 @@ cmd_self_check() {
       echo -e "${YELLOW}!${NC} $r: not found"
     fi
   done
-  
+
   [ $errors -eq 0 ] && info "Self-check: PASSED" || warn "Self-check: $errors issue(s) found"
   return $errors
 }
@@ -212,7 +212,7 @@ cmd_self_status() {
 cmd_self_version() {
   echo "VAOS Runtime Manager v1.1.0"
   echo "Entity: tool | Category: runtime-manager"
-  echo "VAOS / TheAvaGroup"
+  echo "VAOS / TheUvaGroup"
 }
 
 case "${1:-help}" in

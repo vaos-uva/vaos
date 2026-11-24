@@ -1,5 +1,5 @@
 # VAOS Runtime Definitions
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 
 runtimes:
   base:
@@ -44,15 +44,15 @@ commands:
   check:
     desc: "Check runtime availability"
     pattern: "<runtime> --version"
-    
+
   install:
     desc: "Install runtime"
     pattern: "runtime-specific install command"
-    
+
   execute:
     desc: "Execute script by runtime"
     pattern: "<runtime> <script> [args...]"
-    
+
   list:
     desc: "List all runtimes with status"
     pattern: "check all runtimes"

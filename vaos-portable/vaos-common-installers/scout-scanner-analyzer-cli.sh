@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # scout-scanner-analyzer-cli.sh - Scout Scanner Analyzer Installer
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 # Implements: check, install, execute, run, runtime-check, runtime-install, self-check
 set -euo pipefail
 
@@ -21,7 +21,7 @@ require() { command -v "$1" >/dev/null 2>&1 || error "Required: $1"; }
 usage() {
   cat <<EOF
 ${GREEN}Scout Scanner Analyzer CLI Installer${NC}
-VAOS / TheAvaGroup
+VAOS / TheUvaGroup
 
 Usage: $(basename "$0") <command> [--help]
 
@@ -54,33 +54,33 @@ EOF
 cmd_check() {
   info "Checking Scout installation..."
   local status=0
-  
+
   if command -v python3 >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} python3: $(python3 --version)"
   else
     echo -e "${RED}✗${NC} python3: not found"
     status=1
   fi
-  
+
   if command -v uv >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} uv: $(uv --version)"
   else
     warn "uv: not found (optional)"
   fi
-  
+
   return $status
 }
 
 cmd_install() {
   info "Installing Scout scanner..."
   require python3
-  
+
   if command -v uv >/dev/null 2>&1; then
     uv pip install scout
   else
     pip3 install scout
   fi
-  
+
   info "Scout installation complete"
 }
 
@@ -88,7 +88,7 @@ cmd_execute() {
   shift
   local cmd="${1:-scan}"
   info "Executing Scout: $cmd"
-  
+
   case "$cmd" in
     scan)
       info "Hint: scout scan <target-directory>"
@@ -108,7 +108,7 @@ cmd_execute() {
 cmd_runtime_check() {
   info "Checking runtime dependencies (OPTIONAL: uv, python3)..."
   local status=0
-  
+
   if command -v python3 >/dev/null 2>&1; then
     local py_ver=$(python3 --version | awk '{print $2}')
     echo -e "${GREEN}✓${NC} python3: $py_ver"
@@ -121,29 +121,29 @@ cmd_runtime_check() {
     echo -e "${RED}✗${NC} python3: not found"
     status=1
   fi
-  
+
   if command -v uv >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} uv: $(uv --version)"
   else
     warn "uv: not found (optional)"
   fi
-  
+
   return $status
 }
 
 cmd_runtime_install() {
   info "Installing runtime dependencies..."
-  
+
   if ! command -v python3 >/dev/null 2>&1; then
     error "Python 3 required but not found"
   fi
-  
+
   if ! command -v uv >/dev/null 2>&1; then
     info "Installing uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
     export PATH="$HOME/.local/bin:$PATH"
   fi
-  
+
   info "Runtime installation complete"
 }
 
@@ -152,11 +152,11 @@ cmd_run() {
   local script="$1"
   shift
   local args="$@"
-  
+
   if [ -z "$script" ]; then
     error "Usage: $(basename "$0") run <script> [args...]"
   fi
-  
+
   if ! command -v uv >/dev/null 2>&1; then
     if ! command -v python3 >/dev/null 2>&1; then
       error "Python runtime not found. Run '$(basename "$0") runtime-install' first"
@@ -172,7 +172,7 @@ cmd_run() {
 cmd_self_check() {
   info "Running self-diagnostic..."
   local errors=0
-  
+
   local self_path="${BASH_SOURCE[0]}"
   if [ -f "$self_path" ] && [ -x "$self_path" ]; then
     echo -e "${GREEN}✓${NC} Self: executable"
@@ -180,26 +180,26 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} Self: not found or not executable"
     ((errors++))
   fi
-  
+
   if [ -n "$VAOS_ROOT" ] && [ -d "$VAOS_ROOT" ]; then
     echo -e "${GREEN}✓${NC} VAOS_ROOT: $VAOS_ROOT"
   else
     echo -e "${YELLOW}!${NC} VAOS_ROOT: not set or invalid"
   fi
-  
+
   if command -v python3 >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} python3: $(python3 --version)"
   else
     echo -e "${RED}✗${NC} python3: not found"
     ((errors++))
   fi
-  
+
   if command -v uv >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} uv: $(uv --version)"
   else
     echo -e "${YELLOW}!${NC} uv: not found (optional)"
   fi
-  
+
   [ $errors -eq 0 ] && info "Self-check: PASSED" || warn "Self-check: $errors issue(s) found"
   return $errors
 }
@@ -215,7 +215,7 @@ cmd_self_status() {
 cmd_self_version() {
   echo "Scout Scanner Analyzer CLI Installer v1.1.0"
   echo "Entity: installer | Category: analysis | Runtime: uv (OPTIONAL)"
-  echo "VAOS / TheAvaGroup"
+  echo "VAOS / TheUvaGroup"
 }
 
 case "${1:-help}" in

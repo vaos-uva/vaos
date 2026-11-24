@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # workspace-cli.sh - Workspace Manager Installer
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 # Implements: check, install, execute, run, runtime-check, runtime-install, self-check
 set -euo pipefail
 
@@ -21,7 +21,7 @@ require() { command -v "$1" >/dev/null 2>&1 || error "Required: $1"; }
 usage() {
   cat <<EOF
 ${GREEN}Workspace Manager CLI Installer${NC}
-VAOS / TheAvaGroup
+VAOS / TheUvaGroup
 
 Usage: $(basename "$0") <command> [--help]
 
@@ -52,21 +52,21 @@ EOF
 cmd_check() {
   info "Checking workspace tools..."
   local status=0
-  
+
   if command -v rsync >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} rsync: $(rsync --version 2>&1 | head -1)"
   else
     echo -e "${RED}✗${NC} rsync: not found"
     status=1
   fi
-  
+
   if command -v git >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} git: $(git --version)"
   else
     echo -e "${RED}✗${NC} git: not found"
     status=1
   fi
-  
+
   return $status
 }
 
@@ -82,7 +82,7 @@ cmd_execute() {
   shift
   local cmd="${1:-list}"
   info "Executing workspace: $cmd"
-  
+
   case "$cmd" in
     list)
       find "$VAOS_ROOT/workspaces" -maxdepth 3 -type d 2>/dev/null | sed "s|$VAOS_ROOT/workspaces/||" | grep -v "^$" | sort || echo "No workspaces"
@@ -102,20 +102,20 @@ cmd_execute() {
 
 cmd_runtime_check() {
   info "Checking runtime dependencies (BASE: sh)..."
-  
+
   if command -v sh >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} sh: available"
   else
     echo -e "${RED}✗${NC} sh: not found"
     return 1
   fi
-  
+
   if command -v rsync >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} rsync: $(rsync --version 2>&1 | head -1)"
   else
     echo -e "${RED}✗${NC} rsync: not found"
   fi
-  
+
   if command -v git >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} git: $(git --version)"
   else
@@ -125,19 +125,19 @@ cmd_runtime_check() {
 
 cmd_runtime_install() {
   info "Installing runtime dependencies..."
-  
+
   if ! command -v rsync >/dev/null 2>&1; then
     warn "rsync not found - install via system package manager"
     echo "  Debian/Ubuntu: apt-get install rsync"
     echo "  macOS: brew install rsync"
   fi
-  
+
   if ! command -v git >/dev/null 2>&1; then
     warn "git not found - install via system package manager"
     echo "  Debian/Ubuntu: apt-get install git"
     echo "  macOS: brew install git"
   fi
-  
+
   info "Runtime dependencies check complete"
 }
 
@@ -146,15 +146,15 @@ cmd_run() {
   local script="$1"
   shift
   local args="$@"
-  
+
   if [ -z "$script" ]; then
     error "Usage: $(basename "$0") run <script> [args...]"
   fi
-  
+
   if ! command -v sh >/dev/null 2>&1; then
     error "sh runtime not found"
   fi
-  
+
   info "Running $script with sh..."
   sh "$script" $args
 }
@@ -162,7 +162,7 @@ cmd_run() {
 cmd_self_check() {
   info "Running self-diagnostic..."
   local errors=0
-  
+
   local self_path="${BASH_SOURCE[0]}"
   if [ -f "$self_path" ] && [ -x "$self_path" ]; then
     echo -e "${GREEN}✓${NC} Self: executable"
@@ -170,32 +170,32 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} Self: not found or not executable"
     ((errors++))
   fi
-  
+
   if [ -n "$VAOS_ROOT" ] && [ -d "$VAOS_ROOT" ]; then
     echo -e "${GREEN}✓${NC} VAOS_ROOT: $VAOS_ROOT"
   else
     echo -e "${YELLOW}!${NC} VAOS_ROOT: not set or invalid"
   fi
-  
+
   if command -v sh >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} sh: available"
   else
     echo -e "${RED}✗${NC} sh: not found"
     ((errors++))
   fi
-  
+
   if command -v rsync >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} rsync: available"
   else
     echo -e "${YELLOW}!${NC} rsync: not found"
   fi
-  
+
   if command -v git >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} git: available"
   else
     echo -e "${YELLOW}!${NC} git: not found"
   fi
-  
+
   [ $errors -eq 0 ] && info "Self-check: PASSED" || warn "Self-check: $errors issue(s) found"
   return $errors
 }
@@ -212,7 +212,7 @@ cmd_self_status() {
 cmd_self_version() {
   echo "Workspace CLI Installer v1.1.0"
   echo "Entity: installer | Category: workspace | Runtime: sh"
-  echo "VAOS / TheAvaGroup"
+  echo "VAOS / TheUvaGroup"
 }
 
 case "${1:-help}" in

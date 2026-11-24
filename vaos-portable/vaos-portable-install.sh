@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # vaos-portable-install.sh — VAOS Portable Installer
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

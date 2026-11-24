@@ -35,6 +35,7 @@ r07 response-info-block
 r08 path-and-id-mandatory
 r09 templates-not-manual
 r10 registry-location
+r13 persist-runtime-sh-calculable-unicode
 EOF
 }
 
@@ -50,6 +51,7 @@ run_rule() {
     r08) rule_r08 ;;
     r09) rule_r09 ;;
     r10) rule_r10 ;;
+    r13) rule_r13 ;;
     *)   printf 'Unknown rule: %s\n' "$1"; return 2 ;;
   esac
 }
@@ -195,6 +197,33 @@ rule_r10() {
     local_fail=1
   fi
   emit "r10-$(date +%s)" registry-location r10 "$([ "$local_fail" -eq 0 ] && echo pass || echo fail)"
+  return $local_fail
+}
+
+# r13 — persist: calculable rules, formal/symbolic/unicode, runtime .sh not .bash
+rule_r13() {
+  local_fail=0
+
+  # 1. runtime must be .sh (POSIX sh), never .bash (manifest: sh BASE, bash AVOID)
+  bash_count="$(find "$PORTABLE_ROOT" -name '*.bash' 2>/dev/null | wc -l)"
+  if [ "$bash_count" -gt 0 ]; then
+    printf '  FAIL %d .bash file(s) found — runtime must be .sh (POSIX sh), not .bash\n' "$bash_count"
+    local_fail=1
+  fi
+
+  # 2. rules must be calculable/deterministic: every rule entry carries id + rule text
+  if ! grep -E '^  - id:[[:space:]]*r[0-9]+' "$PORTABLE_ROOT/vaos-common-rules/rules.yaml" >/dev/null; then
+    printf '  FAIL rules.yaml has no calculable rule entries (id + rule)\n'
+    local_fail=1
+  fi
+
+  # 3. formal + symbolic/unicode declared in manifest (manifest: formal BASE, symbolic unicode BASE)
+  if ! grep -q 'unicode' "$PORTABLE_ROOT/vaos-manifest.yaml"; then
+    printf '  FAIL vaos-manifest.yaml missing symbolic/unicode declaration\n'
+    local_fail=1
+  fi
+
+  emit "r13-$(date +%s)" persist-runtime-sh-calculable-unicode r13 "$([ "$local_fail" -eq 0 ] && echo pass || echo fail)"
   return $local_fail
 }
 

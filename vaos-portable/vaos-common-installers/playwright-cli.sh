@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # playwright-cli.sh - Playwright Installer
-# VAOS / TheAvaGroup
+# VAOS / TheUvaGroup
 # Implements: check, install, execute, run, runtime-check, runtime-install, self-check
 set -euo pipefail
 
@@ -21,7 +21,7 @@ require() { command -v "$1" >/dev/null 2>&1 || error "Required: $1"; }
 usage() {
   cat <<EOF
 ${GREEN}Playwright CLI Installer${NC}
-VAOS / TheAvaGroup
+VAOS / TheUvaGroup
 
 Usage: $(basename "$0") <command> [--help]
 
@@ -79,39 +79,39 @@ cmd_execute() {
 cmd_runtime_check() {
   info "Checking runtime dependencies (BASE: bun, pnpm)..."
   local status=0
-  
+
   if command -v bun >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} bun: $(bun --version)"
   else
     echo -e "${RED}✗${NC} bun: not found"
     status=1
   fi
-  
+
   if command -v pnpm >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} pnpm: $(pnpm --version)"
   else
     echo -e "${RED}✗${NC} pnpm: not found"
     status=1
   fi
-  
+
   return $status
 }
 
 cmd_runtime_install() {
   info "Installing runtime dependencies..."
-  
+
   if ! command -v bun >/dev/null 2>&1; then
     info "Installing bun..."
     curl -fsSL https://bun.sh/install | bash
     export BUN_INSTALL="$HOME/.bun"
     export PATH="$BUN_INSTALL/bin:$PATH"
   fi
-  
+
   if ! command -v pnpm >/dev/null 2>&1; then
     info "Installing pnpm..."
     npm install -g pnpm
   fi
-  
+
   info "Runtime installation complete"
 }
 
@@ -120,15 +120,15 @@ cmd_run() {
   local script="$1"
   shift
   local args="$@"
-  
+
   if [ -z "$script" ]; then
     error "Usage: $(basename "$0") run <script> [args...]"
   fi
-  
+
   if ! command -v bun >/dev/null 2>&1; then
     error "bun runtime not found. Run '$(basename "$0") runtime-install' first"
   fi
-  
+
   info "Running $script with bun..."
   bun "$script" $args
 }
@@ -136,13 +136,13 @@ cmd_run() {
 cmd_self_version() {
   echo "Playwright CLI Installer v1.1.0"
   echo "Entity: installer | Category: testing | Runtime: bun"
-  echo "VAOS / TheAvaGroup"
+  echo "VAOS / TheUvaGroup"
 }
 
 cmd_self_check() {
   info "Running self-diagnostic..."
   local errors=0
-  
+
   # Check self existence
   local self_path="${BASH_SOURCE[0]}"
   if [ -f "$self_path" ] && [ -x "$self_path" ]; then
@@ -151,14 +151,14 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} Self: not found or not executable"
     ((errors++))
   fi
-  
+
   # Check VAOS_ROOT
   if [ -n "$VAOS_ROOT" ] && [ -d "$VAOS_ROOT" ]; then
     echo -e "${GREEN}✓${NC} VAOS_ROOT: $VAOS_ROOT"
   else
     echo -e "${YELLOW}!${NC} VAOS_ROOT: not set or invalid"
   fi
-  
+
   # Check runtimes
   if command -v bun >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} bun: $(bun --version)"
@@ -166,13 +166,13 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} bun: not found"
     ((errors++))
   fi
-  
+
   if command -v pnpm >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} pnpm: $(pnpm --version)"
   else
     echo -e "${YELLOW}!${NC} pnpm: not found"
   fi
-  
+
   # Check npx
   if command -v npx >/dev/null 2>&1; then
     echo -e "${GREEN}✓${NC} npx: available"
@@ -180,7 +180,7 @@ cmd_self_check() {
     echo -e "${RED}✗${NC} npx: not found"
     ((errors++))
   fi
-  
+
   if [ $errors -eq 0 ]; then
     info "Self-check: PASSED"
     return 0
