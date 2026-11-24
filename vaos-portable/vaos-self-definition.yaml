@@ -25,9 +25,12 @@ common:
   registry_dir: vaos-portable-registry
   runtime_dir: vaos-common-installers/runtimes
   patterns_dir: vaos-common-patterns
+  foundation_dir: vaos-foundation
   common_lib: vaos-common-installers/vaos-common-lib.sh
 
 components:
+  foundation:
+    - va-foundation
   skills:
     - va-base
     - va-skill-creator

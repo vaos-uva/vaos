@@ -7,6 +7,21 @@ workspace:
   self_definition: vaos-self-definition.yaml
   registry_version: "1.0.0"
 
+foundation:
+  va-foundation:
+    identity: va-foundation
+    description: Universal formal foundation — cavfoundation_stack (6 grounding layers), 6 principles (math_rigor, formalism, computable, declarative, deterministic, self_defined_kernel), the VAOS universe chain, and the terminal dom(U, T).
+    path: vaos-foundation/foundation.yaml
+    executable: vaos-foundation/foundation-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: foundation
+    layers: 6
+    principles: 6
+    files:
+      - vaos-foundation/foundation.yaml
+      - vaos-foundation/foundation-check.sh
+
 skills:
   va-base:
     identity: va-base
@@ -115,6 +130,10 @@ schemas:
     identity: domain-index-schema
     path: vaos-common-schemas/domain-index-schema.yaml
     validation: domain index files
+  foundation-schema:
+    identity: foundation-schema
+    path: vaos-common-schemas/foundation-schema.yaml
+    validation: foundation stack (cavfoundation_stack)
 
 templates:
   domain-definition:

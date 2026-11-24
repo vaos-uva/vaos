@@ -10,6 +10,8 @@ PORTABLE="$VAOS_REPO/vaos-portable"
 TOOLS_DIR="$PORTABLE/vaos-common-tools/tools"
 BASE_TOOLS="$PORTABLE/vaos-common-tools/base-tools.yaml"
 SKILLS_DIR="$PORTABLE/vaos-common-skills"
+FOUNDATION="$PORTABLE/vaos-foundation/foundation.yaml"
+FOUNDATION_CHECK="$PORTABLE/vaos-foundation/foundation-check.sh"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -26,6 +28,7 @@ Usage: $(basename "$0") <command>
 
 Commands:
   inspect   Inspect repo structure + tool registry consistency; shows OK when healthy
+  foundation, Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom)
   tools     List agent tools registered in base-tools.yaml (with file status)
   skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
   test      Run tool selftest suites (kstar-tests + glagol selftest)
@@ -95,6 +98,17 @@ cmd_inspect() {
     miss "vaos-common-skills/"
   fi
 
+  # 5. foundation stack: 6 layers, grounded end to end
+  if [ -f "$FOUNDATION" ] && [ -f "$FOUNDATION_CHECK" ]; then
+    if sh "$FOUNDATION_CHECK" >/dev/null 2>&1; then
+      ok "vaos-foundation: cavfoundation_stack valid (6 layers, 6 principles)"
+    else
+      miss "vaos-foundation: foundation-check.sh failed (run: ./vaos-cli.sh foundation)"
+    fi
+  else
+    miss "vaos-foundation/foundation.yaml"
+  fi
+
   if [ "$FAIL" -eq 0 ]; then
     out "${GREEN}[inspect] OK${NC} vaos repo healthy (structure + registry consistent)"
     return 0
@@ -146,6 +160,16 @@ cmd_skills() {
   out "$COUNT skill(s)"
 }
 
+# ---- foundation ----
+cmd_foundation() {
+  if [ ! -f "$FOUNDATION_CHECK" ]; then
+    out "${RED}[foundation]${NC} not found: $FOUNDATION_CHECK" >&2
+    return 1
+  fi
+  out "${GREEN}[foundation]${NC} cavfoundation_stack — 6 layers · 6 principles · dom(U, T)"
+  sh "$FOUNDATION_CHECK" "${1:-all}"
+}
+
 # ---- test ----
 cmd_test() {
   FAIL=0
@@ -172,6 +196,7 @@ cmd_test() {
 COMMAND="${1:-}"
 case "$COMMAND" in
   inspect)         cmd_inspect ;;
+  foundation)      shift; cmd_foundation "${1:-all}" ;;
   tools)           cmd_tools ;;
   skills)          cmd_skills ;;
   test)            cmd_test ;;

@@ -33,6 +33,7 @@
       }
     },
     "standards": { "type": "object" },
+    "foundation": { "type": "object" },
     "tools": { "type": "object" },
     "runners": { "type": "object" },
     "rules": { "type": "object" }

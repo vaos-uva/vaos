@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaos://schemas/foundation-schema",
+  "title": "VAOS Foundation Stack Schema",
+  "description": "Validates vaos-foundation/foundation.yaml — the cavfoundation_stack: exactly 6 grounding layers, the VAOS universe chain, and the terminal domain function dom(U, T).",
+  "type": "object",
+  "properties": {
+    "apiVersion": { "type": "string", "const": "vaos-portable/v1" },
+    "kind": { "type": "string", "const": "FoundationStack" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "const": "cavfoundation_stack" },
+        "version": { "type": "string" },
+        "layer": { "type": "string" },
+        "domain": { "type": "string", "const": "foundation" },
+        "owner": { "type": "string" },
+        "status": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["id", "name", "version", "domain", "status"]
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "law": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "principles": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^P[1-9]$" },
+              "name": {
+                "type": "string",
+                "enum": [
+                  "math_rigor",
+                  "formalism",
+                  "computable",
+                  "declarative",
+                  "deterministic",
+                  "self_defined_kernel"
+                ]
+              },
+              "statement": { "type": "string", "minLength": 1 },
+              "formal": { "type": "string", "minLength": 1 },
+              "notation": { "type": "string", "minLength": 1 },
+              "enforcement": { "type": "string", "minLength": 1 },
+              "binds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pure_concept",
+                    "universal_algebra",
+                    "notation_algebraic",
+                    "declarative_symbolic",
+                    "serialization",
+                    "domain_function"
+                  ]
+                }
+              }
+            },
+            "required": ["id", "name", "statement", "formal", "notation", "enforcement", "binds"]
+          }
+        },
+        "kernel": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "statement": { "type": "string", "minLength": 1 },
+            "languages": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string", "enum": ["json", "jsonschema12", "sh"] },
+                  "role": { "type": "string", "enum": ["data", "validation", "runtime"] },
+                  "status": { "type": "string", "enum": ["BASE", "OPTIONAL", "RESTRICTED", "AVOID"] },
+                  "form": { "type": "string", "minLength": 1 }
+                },
+                "required": ["id", "role", "status", "form"]
+              }
+            },
+            "forbidden": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "role": { "type": "string" },
+                  "status": { "type": "string" },
+                  "reason": { "type": "string", "minLength": 1 }
+                },
+                "required": ["id", "status", "reason"]
+              }
+            },
+            "scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "files": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["id", "statement", "languages", "forbidden", "scope"]
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": { "type": "integer", "minimum": 0, "maximum": 5 },
+              "id": {
+                "type": "string",
+                "enum": [
+                  "pure_concept",
+                  "universal_algebra",
+                  "notation_algebraic",
+                  "declarative_symbolic",
+                  "serialization",
+                  "domain_function"
+                ]
+              },
+              "name": { "type": "string" },
+              "statement": { "type": "string" },
+              "notation": { "type": "string" },
+              "signature": { "type": "string" },
+              "semantics": { "type": "string" },
+              "primitives": { "type": "array", "items": { "type": "string" } },
+              "chain": { "type": "array", "items": { "type": "string" } },
+              "grounded_by": { "type": ["string", "null"] },
+              "grounds": { "type": ["string", "null"] }
+            },
+            "required": ["index", "id", "name", "statement", "grounded_by", "grounds"]
+          }
+        },
+        "universe_chain": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "statement": { "type": "string" },
+            "nodes": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "form": { "type": "string" },
+                  "transition": { "type": "string", "enum": ["derive", "transit"] },
+                  "derived_from": { "type": ["string", "null"] }
+                },
+                "required": ["id", "form", "transition", "derived_from"]
+              }
+            }
+          },
+          "required": ["id", "nodes"]
+        },
+        "terminal": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "const": "dom" },
+            "signature": { "type": "string" },
+            "kind_domain": { "type": "string" },
+            "codomain": { "type": "string", "const": "Thing" },
+            "cardinality": { "type": "integer", "const": 1 },
+            "rule": { "type": "string" }
+          },
+          "required": ["id", "signature", "codomain"]
+        }
+      },
+      "required": ["law", "kernel", "principles", "layers", "universe_chain", "terminal"]
+    }
+  },
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": true
+}

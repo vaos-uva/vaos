@@ -1,0 +1,200 @@
+$schema: "vaos://schemas/foundation-schema"
+apiVersion: vaos-portable/v1
+kind: FoundationStack
+metadata:
+  id: cavfoundation-stack
+  name: cavfoundation_stack
+  version: "1.0.0"
+  layer: COMPONENTS
+  domain: foundation
+  owner: Senior.Anatoly
+  status: defined
+  source: "master-area:va-uva-central-collective/VA0-INBOX/VA0I04-ARCHIVE/multi-space-entity-mgmt/UUVA-FOUNDATION-BUILD-PROMPT.md"
+
+# The universal formal foundation. Six layers, nothing more: each layer enriches
+# and grounds the next; the last layer is the only one that reaches a Thing.
+spec:
+
+  law:
+    - inherit: "layer[n+1] enriches layer[n] — no layer is skipped, none is optional"
+    - minimal: "exactly 6 layers; adding a layer violates the stack"
+    - conceptual: "no operational semantics — this file is layer 4 (serialization) of itself"
+    - self_defined: "each layer names itself in its own notation"
+    - terminal: "domain_function grounds nothing further: its codomain is a Thing"
+
+  # The principles the foundation is built on. Six, and each one is enforced
+  # by an executable check — a principle that cannot be checked is not a principle.
+  principles:
+
+    - id: P1
+      name: math_rigor
+      statement: "Every object in the stack carries a mathematical definition; nothing is admitted by intuition or example alone."
+      formal: "∀ x ∈ Foundation · ∃ D · D(x) ∈ Definition ∧ defined(D(x))"
+      notation: "x ⟼ D(x)"
+      enforcement: "layers: each layer has a non-empty statement + notation; no layer without a signature-level identity"
+      binds: [pure_concept, universal_algebra, notation_algebraic, declarative_symbolic, serialization, domain_function]
+
+    - id: P2
+      name: formalism
+      statement: "Definitions are written in formal notation, never in prose alone; the symbolic form is the authority."
+      formal: "∀ D · writable(D) ⟹ symbolic(D)"
+      notation: "Σ ⊢ D"
+      enforcement: "layers: every layer declares a notation field; notation is the canonical rendering"
+      binds: [notation_algebraic, declarative_symbolic]
+
+    - id: P3
+      name: computable
+      statement: "Every rule and definition is calculable: it reduces to a deterministic procedure executable at runtime by POSIX sh."
+      formal: "∀ r ∈ Rules · calculable(r) ∧ runtime(r) = sh"
+      notation: "r ⊢ ⟦r⟧"
+      enforcement: "r13 — no .bash artifacts; rules.yaml entries carry id + formal rule text; executor dispatches each id"
+      binds: [declarative_symbolic, serialization]
+
+    - id: P4
+      name: declarative
+      statement: "The foundation declares what holds, not how to compute it; operational semantics belong to domain_function's codomain, never to the stack."
+      formal: "declarative(D) ⟹ ¬operational(D)"
+      notation: "D : Prop"
+      enforcement: "law.conceptual — no imperative constructs inside layers 0–4"
+      binds: [pure_concept, universal_algebra, notation_algebraic, declarative_symbolic, serialization]
+
+    - id: P5
+      name: deterministic
+      statement: "Equal input yields equal output: no time, randomness, locale, or iteration-order dependence in any computed artifact."
+      formal: "∀ x · f(x) = y ⟹ f(x) = y  (idempotent under repetition)"
+      notation: "f(x) ≜ y"
+      enforcement: "checks emit stable, sorted, unit-based output; verifiers are pure functions of the tree"
+      binds: [declarative_symbolic, serialization, domain_function]
+
+    - id: P6
+      name: self_defined_kernel
+      statement: "The kernel defines itself: the definition constructor applied to a definition returns that same definition — closure under self-reference."
+      formal: "D(def) = def   ⟺   dom(Universe, Type(def)) = def"
+      notation: "D ∘ def = def"
+      enforcement: "closure check: foundation.yaml validates against its own schema; dom's declared kind-domain resolves to a layer of this stack"
+      binds: [domain_function]
+
+  # The kernel language lock: what the foundation may be written in.
+  kernel:
+    id: vaos-kernel
+    statement: "The kernel is language-locked: JSON for data, JSON Schema draft 2020-12 authored as YAML for validation, POSIX sh for runtime — never bash."
+    languages:
+      - id: json
+        role: data
+        status: BASE
+        form: "RFC 8259 — every kernel fact is a JSON value"
+      - id: jsonschema12
+        role: validation
+        status: BASE
+        form: "JSON Schema draft 2020-12, authored as .yaml (a JSON document carried in a YAML envelope)"
+      - id: sh
+        role: runtime
+        status: BASE
+        form: "POSIX sh (IEEE 1003.1) — the only executable dialect in the kernel"
+    forbidden:
+      - id: bash
+        role: runtime
+        status: AVOID
+        reason: "no #!/usr/bin/env bash, no .bash in the kernel — kernel artifacts execute under sh only"
+    scope:
+      - vaos-foundation
+      - vaos-common-rules
+      - vaos-common-schemas
+      - vaos-common-tools
+    files:
+      - vaos-foundation/foundation.yaml
+      - vaos-foundation/foundation-check.sh
+
+  layers:
+
+    - index: 0
+      id: pure_concept
+      name: "Pure Concept"
+      statement: "Mathematical objects are treated purely as ideas — Set, Category, Type, Relation, Function — with no structure and no representation."
+      primitives: [Set, Category, Type, Relation, Function]
+      notation: "x ∈ A"
+      grounded_by: null
+      grounds: universal_algebra
+
+    - index: 1
+      id: universal_algebra
+      name: "Universal Algebra"
+      statement: "Concepts gain algebraic structure through a signature of sorts, operations, and axioms."
+      signature: "Σ = (Sorts, Operations, Axioms)"
+      notation: "⟨S, ops⟩"
+      grounded_by: pure_concept
+      grounds: notation_algebraic
+
+    - index: 2
+      id: notation_algebraic
+      name: "Algebraic Notation"
+      statement: "Structures receive symbols, so they can be written, compared, and composed."
+      notation: ":=  ≜  {x | P}  ⟨S, ops⟩  f : A → B"
+      grounded_by: universal_algebra
+      grounds: declarative_symbolic
+
+    - index: 3
+      id: declarative_symbolic
+      name: "Declarative Symbolic"
+      statement: "Notated symbols form term algebras with formal semantics; expressions become declarative and verifiable."
+      notation: "t ::= x | c | f(t₁, …, tₙ)"
+      semantics: "⟦·⟧ : Term → Denotation"
+      grounded_by: notation_algebraic
+      grounds: serialization
+
+    - index: 4
+      id: serialization
+      name: "Serialization"
+      statement: "Declarative expressions are serialized: abstract structure → schema → instance, machine- and human-readable."
+      chain: [AJSON, "JSON Schema 2020-12", "JSON instance"]
+      notation: "term ⟼ AJSON ⟼ Schema ⟼ instance"
+      grounded_by: declarative_symbolic
+      grounds: domain_function
+
+    - index: 5
+      id: domain_function
+      name: "Domain Function"
+      statement: "The terminal bridge: a universe and a type determine a concrete thing."
+      signature: "dom : Universe × Type → Thing"
+      notation: "dom(U, T) ⟼ Thing"
+      grounded_by: serialization
+      grounds: null
+
+  # VAOS projection of the stack: UUVA derives UVA, UVA transits VA,
+  # VA transits VAOS-MOF, VAOS-MOF transits terminal, terminal transits GlaGol.eval.
+  universe_chain:
+    id: vaos-universe-chain
+    statement: "Universe hierarchy carried by the stack, one node per layer."
+    nodes:
+      - id: UUVA
+        form: pure_concept
+        transition: derive
+        derived_from: null
+      - id: UVA
+        form: universal_algebra
+        transition: derive
+        derived_from: UUVA
+      - id: VA
+        form: notation_algebraic
+        transition: transit
+        derived_from: UVA
+      - id: VAOS-MOF
+        form: declarative_symbolic
+        transition: transit
+        derived_from: VA
+      - id: terminal
+        form: serialization
+        transition: transit
+        derived_from: VAOS-MOF
+      - id: GlaGol.eval
+        form: domain_function
+        transition: transit
+        derived_from: terminal
+
+  terminal:
+    id: dom
+    signature: "dom(U, T) : Universe × Type → Thing"
+    kind_domain: "Universe × Type"
+    codomain: Thing
+    cardinality: 1
+    rule: "a universe/type pair determines exactly one Thing — dom is functional, never relational"
