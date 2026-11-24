@@ -76,7 +76,7 @@ check_env() {
 init_dirs() {
   log_info "Creating VAOS Portable directory structure..."
 
-  for dir in vaos-foundation vaos-formalism vaos-base-declarative-definitions vaos-abstract-loader vaos-package-formalism vaos-common-skills vaos-common-schemas vaos-common-specs \
+  for dir in vaos-foundation vaos-formalism vaos-base-module vaos-base-declarative-definitions vaos-abstract-loader vaos-package-formalism vaos-common-skills vaos-common-schemas vaos-common-specs \
              vaos-common-templates vaos-common-standards vaos-common-tools \
              vaos-common-runners vaos-common-rules vaos-portable-registry \
              vaos-common-installers; do

@@ -53,6 +53,26 @@ declarative-definitions:
       - vaos-base-declarative-definitions/declarative-definitions.yaml
       - vaos-base-declarative-definitions/declarative-definitions-check.sh
 
+base-module:
+  va-base-module:
+    identity: va-base-module
+    description: Base module — level L, abstract string S_L, formal/symbolic/computation, symbol.
+    path: vaos-base-module/base-module.yaml
+    executable: vaos-base-module/base-module-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: base-module
+    level: 0
+    abstract_string: S_L
+    primitives:
+      formal: true
+      symbolic: true
+      computation: true
+    symbol: "Σ"
+    files:
+      - vaos-base-module/base-module.yaml
+      - vaos-base-module/base-module-check.sh
+
 package-formalism:
   va-package-formalism:
     identity: va-package-formalism

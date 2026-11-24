@@ -1,0 +1,16 @@
+# Package: va-base-module — package manifest (module: split-to-packages)
+id: va-base-module
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: base-module
+description: "Base module — level L, abstract string S_L, formal/symbolic/computation, symbol."
+provides:
+  - va-base-module
+requires:
+  - va-foundation
+files:
+  - vaos-base-module/package.yaml
+  - vaos-base-module/base-module.yaml
+  - vaos-base-module/base-module-check.sh

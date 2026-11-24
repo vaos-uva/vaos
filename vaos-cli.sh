@@ -37,10 +37,11 @@ Commands:
   inspect   Inspect repo structure + tool registry consistency; shows OK when healthy
   foundation, Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom)
   formalisms Verify the cavformalism set (5 layer formalisms + K* kernel, BNF grammar, r01..r13 bindings)
-  packages   Verify the vaos-portable package split (17 packages, deps, coverage)
+  packages   Verify the vaos-portable package split (19 packages, deps, coverage)
   declarations Verify the base declarative definitions (declarative-only items, no formal defs)
   abstract-loader Verify the abstract loader (.load(declarations) -> ctx)
   package-formalism Verify the packages-as-lambda-terms formalism (λ · requires → provides)
+  base-module   Verify the base module (level L, abstract string S_L, primitives, symbol)
   tools     List agent tools registered in base-tools.yaml (with file status)
   skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
   test      Run tool selftest suites (kstar-tests + glagol selftest)
@@ -132,10 +133,10 @@ cmd_inspect() {
     miss "vaos-formalism/formalism.yaml"
   fi
 
-  # 7. packages: package split (17 packages, requires acyclic, coverage complete)
+  # 7. packages: package split (19 packages, requires acyclic, coverage complete)
   if [ -f "$PACKAGES_CHECK" ]; then
     if sh "$PACKAGES_CHECK" >/dev/null 2>&1; then
-      ok "vaos-portable/packages: package split valid (17 packages)"
+      ok "vaos-portable/packages: package split valid (19 packages)"
     else
       miss "vaos-portable/packages: packages-check.sh failed (run: ./vaos-cli.sh packages)"
     fi
@@ -172,6 +173,17 @@ cmd_inspect() {
     fi
   else
     miss "vaos-package-formalism/package-formalism.yaml"
+  fi
+
+  # 10. base module (level L, abstract string S_L, formal/symbolic/computation, symbol)
+  if [ -f "$PORTABLE/vaos-base-module/base-module.yaml" ] && [ -f "$PORTABLE/vaos-base-module/base-module-check.sh" ]; then
+    if sh "$PORTABLE/vaos-base-module/base-module-check.sh" >/dev/null 2>&1; then
+      ok "vaos-base-module: base module valid (level L, abstract string S_L, primitives, symbol)"
+    else
+      miss "vaos-base-module: base-module-check.sh failed (run: ./vaos-cli.sh base-module)"
+    fi
+  else
+    miss "vaos-base-module/base-module.yaml"
   fi
 
   if [ "$FAIL" -eq 0 ]; then
@@ -251,7 +263,7 @@ cmd_packages() {
     out "${RED}[packages]${NC} not found: $PACKAGES_CHECK" >&2
     return 1
   fi
-  out "${GREEN}[packages]${NC} vaos-portable package split — 17 packages · deps acyclic · coverage complete"
+  out "${GREEN}[packages]${NC} vaos-portable package split — 19 packages · deps acyclic · coverage complete"
   sh "$PACKAGES_CHECK" "${1:-all}"
 }
 
@@ -283,6 +295,16 @@ cmd_package_formalism() {
   fi
   out "${GREEN}[package-formalism]${NC} va-package-formalism — packages as lambda terms (λ · requires → provides)"
   sh "$PORTABLE/vaos-package-formalism/package-formalism-check.sh" "${1:-all}"
+}
+
+# ---- base module ----
+cmd_base_module() {
+  if [ ! -f "$PORTABLE/vaos-base-module/base-module-check.sh" ]; then
+    out "${RED}[base-module]${NC} not found: $PORTABLE/vaos-base-module/base-module-check.sh" >&2
+    return 1
+  fi
+  out "${GREEN}[base-module]${NC} va-base-module — level L, abstract string S_L, formal/symbolic/computation, symbol"
+  sh "$PORTABLE/vaos-base-module/base-module-check.sh" "${1:-all}"
 }
 
 # ---- test ----
@@ -317,6 +339,7 @@ case "$COMMAND" in
   declarations)    shift; cmd_declarations "${1:-all}" ;;
   abstract-loader)  shift; cmd_abstract_loader "${1:-all}" ;;
   package-formalism) shift; cmd_package_formalism "${1:-all}" ;;
+  base-module)      shift; cmd_base_module "${1:-all}" ;;
   tools)           cmd_tools ;;
   skills)          cmd_skills ;;
   test)            cmd_test ;;

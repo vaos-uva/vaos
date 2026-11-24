@@ -43,6 +43,8 @@ components:
     - va-abstract-loader
   package-formalism:
     - va-package-formalism
+  base-module:
+    - va-base-module
   skills:
     - va-base
     - va-skill-creator

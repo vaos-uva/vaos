@@ -1,0 +1,19 @@
+$schema: "vaos://schemas/base-module-schema"
+apiVersion: vaos-portable/v1
+kind: BaseModule
+metadata:
+  id: va-base-module
+  name: va-base-module
+  version: "1.0.0"
+  layer: COMPONENTS
+  domain: base-module
+  owner: Senior.Anatoly
+  status: defined
+spec:
+  level: 0
+  abstract_string: "S_L"
+  primitives:
+    formal: true
+    symbolic: true
+    computation: true
+  symbol: "Σ"

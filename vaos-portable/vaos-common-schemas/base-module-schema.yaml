@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaos://schemas/base-module-schema",
+  "title": "VAOS Base Module Schema",
+  "description": "Validates vaos-portable/vaos-base-module/base-module.yaml — the base module, its abstract string on level L, and the formal/symbolic/computation triad.",
+  "type": "object",
+  "properties": {
+    "apiVersion": { "type": "string", "const": "vaos-portable/v1" },
+    "kind": { "type": "string", "const": "BaseModule" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "const": "va-base-module" },
+        "version": { "type": "string" },
+        "layer": { "type": "string" },
+        "domain": { "type": "string", "const": "base-module" },
+        "owner": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "version", "domain", "status"]
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "level": { "type": "integer", "minimum": 0 },
+        "abstract_string": { "type": "string", "minLength": 1 },
+        "primitives": {
+          "type": "object",
+          "properties": {
+            "formal": { "type": "boolean" },
+            "symbolic": { "type": "boolean" },
+            "computation": { "type": "boolean" }
+          },
+          "required": ["formal", "symbolic", "computation"]
+        },
+        "symbol": { "type": "string", "minLength": 1 }
+      },
+      "required": ["level", "abstract_string", "primitives", "symbol"]
+    }
+  },
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": true
+}

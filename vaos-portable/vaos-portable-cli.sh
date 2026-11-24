@@ -33,10 +33,11 @@ Commands:
   rules              Show governance rules (rules.yaml)
   foundation        Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom, kernel languages)
   formalisms        Verify the cavformalism set (6 formalisms, BNF grammar, r01..r13 bindings)
-  packages          Verify the vaos-portable package split (17 packages, deps, coverage)
+  packages          Verify the vaos-portable package split (19 packages, deps, coverage)
   declarations      Verify the base declarative definitions (declarative-only items, no formal defs)
   abstract-loader  Verify the abstract loader (.load(declarations) -> ctx)
   package-formalism Verify the packages-as-lambda-terms formalism (λ · requires → provides)
+  base-module   Verify the base module (level L, abstract string S_L, primitives, symbol)
   check              Scan .yaml files for \$schema ref to .schema.yaml
   validate           Validate .yaml files against their JSON Schema
   schema             Show schema requirements
@@ -106,7 +107,7 @@ cmd_formalisms() {
 }
 
 cmd_packages() {
-  out "${GREEN}[packages]${NC} vaos-portable package split — 17 packages · deps acyclic · coverage complete"
+  out "${GREEN}[packages]${NC} vaos-portable package split — 19 packages · deps acyclic · coverage complete"
   sh "$PORTABLE_ROOT/packages/packages-check.sh" "${1:-all}"
 }
 
@@ -123,6 +124,11 @@ cmd_abstract_loader() {
 cmd_package_formalism() {
   out "${GREEN}[package-formalism]${NC} va-package-formalism — packages as lambda terms (λ · requires → provides)"
   sh "$PORTABLE_ROOT/vaos-package-formalism/package-formalism-check.sh" "${1:-all}"
+}
+
+cmd_base_module() {
+  out "${GREEN}[base-module]${NC} va-base-module — level L, abstract string S_L, formal/symbolic/computation, symbol"
+  sh "$PORTABLE_ROOT/vaos-base-module/base-module-check.sh" "${1:-all}"
 }
 
 cmd_check() {
@@ -201,6 +207,7 @@ case "$COMMAND" in
   declarations)      shift; cmd_declarations "${1:-all}" ;;
   abstract-loader)    shift; cmd_abstract_loader "${1:-all}" ;;
   package-formalism)  shift; cmd_package_formalism "${1:-all}" ;;
+  base-module)        shift; cmd_base_module "${1:-all}" ;;
   check)             cmd_check ;;
   validate)          cmd_validate ;;
   schema)            cmd_schema ;;

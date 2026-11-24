@@ -16,6 +16,7 @@ files:
   - vaos-common-schemas/package-schema.yaml
   - vaos-common-schemas/package-formalism-schema.yaml
   - vaos-common-schemas/declarative-definitions-schema.yaml
+  - vaos-common-schemas/base-module-schema.yaml
   - vaos-common-schemas/domain-index-schema.yaml
   - vaos-common-schemas/formalism-schema.yaml
   - vaos-common-schemas/foundation-schema.yaml
