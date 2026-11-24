@@ -22,6 +22,22 @@ foundation:
       - vaos-foundation/foundation.yaml
       - vaos-foundation/foundation-check.sh
 
+formalism:
+  va-formalism:
+    identity: va-formalism
+    description: Formal layer of the VAOS stack — cavformalism (5 layer formalisms + K* kernel), formal grammar, notation, r01..r13 rule bindings.
+    path: vaos-formalism/formalism.yaml
+    grammar: vaos-formalism/formal-grammar.bnf
+    executable: vaos-formalism/formalism-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: formalism
+    formalisms: 6
+    files:
+      - vaos-formalism/formalism.yaml
+      - vaos-formalism/formal-grammar.bnf
+      - vaos-formalism/formalism-check.sh
+
 skills:
   va-base:
     identity: va-base
@@ -134,6 +150,10 @@ schemas:
     identity: foundation-schema
     path: vaos-common-schemas/foundation-schema.yaml
     validation: foundation stack (cavfoundation_stack)
+  formalism-schema:
+    identity: formalism-schema
+    path: vaos-common-schemas/formalism-schema.yaml
+    validation: formalism (cavformalism) + K* kernel formalisms
 
 templates:
   domain-definition:

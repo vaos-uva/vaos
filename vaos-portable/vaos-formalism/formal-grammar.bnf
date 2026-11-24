@@ -1,0 +1,10 @@
+# VAOS Formal Grammar (BNF) — module M-A (define formalism)
+# Formal language: BNF (base) per vaos-manifest.yaml languages.formal
+# Execution runtime: sh (POSIX) — kernel scripts are POSIX sh only (rule r13)
+
+rule-id    = "r" digit+ ;
+layer-id   = "pure_concept" / "universal_algebra" / "notation_algebraic" / "declarative_symbolic" / "serialization" / "domain_function" ;
+kernel-id  = "K" ;
+
+notation-token = ":" / "≜" / "=" / "→" / "::=" / "⟼" / "∈" / "⟨⟩" ;
+derivation   = "K_RN" / "K*_RN" ;

@@ -1,0 +1,79 @@
+$schema: "vaos://schemas/formalism-schema"
+apiVersion: vaos-portable/v1
+kind: Formalism
+metadata:
+  id: cavformalism
+  name: cavformalism
+  version: "1.0.0"
+  layer: COMPONENTS
+  domain: formalism
+  owner: Senior.Anatoly
+  status: defined
+  source: "master-area:va-uva-central-collective/__A0/PLAN-ONE/MASTER-PLAN.md"
+
+# The formal layer of the VAOS stack: how each foundation layer is expressed as
+# a formalism, and how the K* kernel is formalized. One formalism per layer, no
+# second source of truth — derivation, not authorship, writes these.
+spec:
+  law:
+    - formal_first: "every executed artifact is executed only after it is formally defined"
+    - derived_notation: "each formalism is written in the notation of its foundation layer"
+    - exhaustive: "the formalism set is exactly the 6 foundation layers plus the K* kernel"
+
+  formalisms:
+    - formalism_id: cavformalism.UUVA
+      layer: pure_concept
+      kind: layer
+      definition: "UUVA is the pure concept: Set · Category · Type · Relation · Function — defined, not exemplified."
+      notation: "x ∈ A"
+      token: "∈"
+
+    - formalism_id: cavformalism.UVA
+      layer: universal_algebra
+      kind: layer
+      definition: "UVA: Σ = (Sorts, Operations, Axioms) — concepts are abstracted into algebra."
+      notation: "⟨S, ops⟩"
+      token: "⟨⟩"
+
+    - formalism_id: cavformalism.VA
+      layer: notation_algebraic
+      kind: layer
+      definition: "VA: notations :=, ≜, {x | P}, ⟨S, ops⟩, f : A → B make structures writable."
+      notation: "f : A → B"
+      token: "→"
+
+    - formalism_id: cavformalism.VAOS-MOF
+      layer: declarative_symbolic
+      kind: layer
+      definition: "VAOS-MOF: term algebras over the declared notation with formal semantics ⟨·⟩ : Term → Denotation."
+      notation: "t ::= x | c | f(t₁, …, tₙ)"
+      token: "::="
+
+    - formalism_id: cavformalism.terminal
+      layer: serialization
+      kind: layer
+      definition: "terminal: declarative expressions serialize via AJSON → JSON Schema 2020-12 → JSON instances."
+      notation: "term ⟼ AJSON ⟼ Schema ⟼ instance"
+      token: "⟼"
+
+    - formalism_id: cavformalism.Kernel
+      layer: domain_function
+      kind: kernel
+      definition: "K*: deterministic leftmost-rewrite kernel over Lang levels; K_RN(w) = replace first applicable match | ⊥; K*_RN(w) = orbit from seed to normal form; cycles refuse completion on fuel exhaustion."
+      notation: "K_RN(w) = replace(first) | ⊥"
+      token: "K"
+
+  rule_bindings:
+    r01: cavformalism.UUVA
+    r02: cavformalism.UVA
+    r03: cavformalism.UVA
+    r04: cavformalism.VA
+    r05: cavformalism.terminal
+    r06: cavformalism.VA
+    r07: cavformalism.VAOS-MOF
+    r08: cavformalism.VAOS-MOF
+    r09: cavformalism.VAOS-MOF
+    r10: cavformalism.VA
+    r11: cavformalism.UUVA
+    r12: cavformalism.UUVA
+    r13: cavformalism.Kernel

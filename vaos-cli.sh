@@ -1,6 +1,6 @@
 #!/bin/sh
 # vaos-cli.sh — VAOS repository CLI: provides agent tools & skills, inspects repo health.
-# Commands: inspect | tools | skills | test | help
+# Commands: inspect | foundation | formalisms | tools | skills | test | help
 # Entry pattern: <id>-cli.sh | POSIX-sh portable (vaos-portable-cli.sh style).
 
 set -u
@@ -12,6 +12,8 @@ BASE_TOOLS="$PORTABLE/vaos-common-tools/base-tools.yaml"
 SKILLS_DIR="$PORTABLE/vaos-common-skills"
 FOUNDATION="$PORTABLE/vaos-foundation/foundation.yaml"
 FOUNDATION_CHECK="$PORTABLE/vaos-foundation/foundation-check.sh"
+FORMALISM="$PORTABLE/vaos-formalism/formalism.yaml"
+FORMALISM_CHECK="$PORTABLE/vaos-formalism/formalism-check.sh"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -29,6 +31,7 @@ Usage: $(basename "$0") <command>
 Commands:
   inspect   Inspect repo structure + tool registry consistency; shows OK when healthy
   foundation, Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom)
+  formalisms Verify the cavformalism set (5 layer formalisms + K* kernel, BNF grammar, r01..r13 bindings)
   tools     List agent tools registered in base-tools.yaml (with file status)
   skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
   test      Run tool selftest suites (kstar-tests + glagol selftest)
@@ -109,6 +112,17 @@ cmd_inspect() {
     miss "vaos-foundation/foundation.yaml"
   fi
 
+  # 6. formalism: cavformalism set + BNF grammar + r01..r13 bindings
+  if [ -f "$FORMALISM" ] && [ -f "$FORMALISM_CHECK" ]; then
+    if sh "$FORMALISM_CHECK" >/dev/null 2>&1; then
+      ok "vaos-formalism: cavformalism valid (6 formalisms, BNF grammar, r01..r13 bindings)"
+    else
+      miss "vaos-formalism: formalism-check.sh failed (run: ./vaos-cli.sh formalisms)"
+    fi
+  else
+    miss "vaos-formalism/formalism.yaml"
+  fi
+
   if [ "$FAIL" -eq 0 ]; then
     out "${GREEN}[inspect] OK${NC} vaos repo healthy (structure + registry consistent)"
     return 0
@@ -170,6 +184,16 @@ cmd_foundation() {
   sh "$FOUNDATION_CHECK" "${1:-all}"
 }
 
+# ---- formalisms ----
+cmd_formalisms() {
+  if [ ! -f "$FORMALISM_CHECK" ]; then
+    out "${RED}[formalisms]${NC} not found: $FORMALISM_CHECK" >&2
+    return 1
+  fi
+  out "${GREEN}[formalisms]${NC} cavformalism — 6 formalisms · BNF grammar · r01..r13 bindings"
+  sh "$FORMALISM_CHECK" "${1:-all}"
+}
+
 # ---- test ----
 cmd_test() {
   FAIL=0
@@ -197,6 +221,7 @@ COMMAND="${1:-}"
 case "$COMMAND" in
   inspect)         cmd_inspect ;;
   foundation)      shift; cmd_foundation "${1:-all}" ;;
+  formalisms)      shift; cmd_formalisms "${1:-all}" ;;
   tools)           cmd_tools ;;
   skills)          cmd_skills ;;
   test)            cmd_test ;;

@@ -52,6 +52,7 @@ structure:
       runtimes:  vaos-common-installers/runtimes
       patterns:  vaos-common-patterns
       foundation: vaos-foundation
+      formalism: vaos-formalism
     common_lib: vaos-common-installers/vaos-common-lib.sh
     registry:   vaos-portable-registry/registry.yaml
     cli:        vaos-portable-cli.sh
@@ -66,6 +67,8 @@ structure:
 components:
   foundation:
     - va-foundation
+  formalism:
+    - va-formalism
   skills:
     - va-base
     - va-skill-creator
@@ -95,6 +98,7 @@ patterns:
 entry_points:
   cli: vaos-portable-cli.sh
   foundation: vaos-foundation/foundation-check.sh
+  formalism: vaos-formalism/formalism-check.sh
   skill_loader: vaos-common-tools/tools/va-skill-loader.sh
   pipeline_runner: vaos-common-runners/runners/va-pipeline-runner.sh
   pattern-linear:   vaos-common-patterns/scanners/va-linear-scan.sh

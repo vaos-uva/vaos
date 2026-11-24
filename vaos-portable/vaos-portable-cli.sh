@@ -32,6 +32,7 @@ Commands:
   pattern-multiline  Run multiline WSSSW scanner on a file or stdin (-)
   rules              Show governance rules (rules.yaml)
   foundation        Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom, kernel languages)
+  formalisms        Verify the cavformalism set (6 formalisms, BNF grammar, r01..r13 bindings)
   check              Scan .yaml files for \$schema ref to .schema.yaml
   validate           Validate .yaml files against their JSON Schema
   schema             Show schema requirements
@@ -93,6 +94,11 @@ cmd_rules() {
 cmd_foundation() {
   out "${GREEN}[foundation]${NC} cavfoundation_stack — 6 layers · 6 principles · dom(U, T) · kernel languages"
   sh "$PORTABLE_ROOT/vaos-foundation/foundation-check.sh" "${1:-all}"
+}
+
+cmd_formalisms() {
+  out "${GREEN}[formalisms]${NC} cavformalism — 6 formalisms · BNF grammar · r01..r13 bindings"
+  sh "$PORTABLE_ROOT/vaos-formalism/formalism-check.sh" "${1:-all}"
 }
 
 cmd_check() {
@@ -166,6 +172,7 @@ case "$COMMAND" in
   pattern-multiline) shift; cmd_pattern_multiline "${1:-}" ;;
   rules)             cmd_rules ;;
   foundation)        shift; cmd_foundation "${1:-all}" ;;
+  formalisms)        shift; cmd_formalisms "${1:-all}" ;;
   check)             cmd_check ;;
   validate)          cmd_validate ;;
   schema)            cmd_schema ;;

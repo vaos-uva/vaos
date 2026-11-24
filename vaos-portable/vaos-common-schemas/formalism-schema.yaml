@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaos://schemas/formalism-schema",
+  "title": "VAOS Formalism Schema",
+  "description": "Validates vaos-formalism/formalism.yaml — the formal layer of the VAOS stack: one formalism per foundation layer plus the K* kernel, with per-formalism notation and the r01..r13 rule bindings.",
+  "type": "object",
+  "properties": {
+    "apiVersion": { "type": "string", "const": "vaos-portable/v1" },
+    "kind": { "type": "string", "const": "Formalism" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "const": "cavformalism" },
+        "version": { "type": "string" },
+        "layer": { "type": "string" },
+        "domain": { "type": "string", "const": "formalism" },
+        "owner": { "type": "string" },
+        "status": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["id", "name", "version", "domain", "status"]
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "law": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "formalisms": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "formalism_id": { "type": "string" },
+              "layer": { "type": "string" },
+              "kind": { "type": "string", "enum": ["layer", "kernel"] },
+              "definition": { "type": "string", "minLength": 1 },
+              "notation": { "type": "string", "minLength": 1 },
+              "token": { "type": "string", "minLength": 1 }
+            },
+            "required": ["formalism_id", "layer", "kind", "definition", "notation", "token"]
+          }
+        },
+        "rule_bindings": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "formal_language": {
+          "type": "object",
+          "properties": {
+            "grammar": { "type": "string" },
+            "notation": { "type": "string" },
+            "execution": { "type": "string", "enum": ["sh"] }
+          },
+          "required": ["grammar", "notation", "execution"]
+        }
+      },
+      "required": ["law", "formalisms", "rule_bindings", "formal_language"]
+    }
+  },
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": true
+}
