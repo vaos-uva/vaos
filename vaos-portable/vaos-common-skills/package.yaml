@@ -1,0 +1,21 @@
+# Package: va-skills — package manifest (module: split-to-packages)
+id: va-skills
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: skills
+description: "VA agent skills (base, experts, creators, tools-creator)."
+provides:
+  - va-skills
+requires:
+  - va-rules
+  - va-schemas
+files:
+  - vaos-common-skills/package.yaml
+  - vaos-common-skills/package.yaml
+  - vaos-common-skills/va-base/SKILL.md
+  - vaos-common-skills/va-base/common.md
+  - vaos-common-skills/va-experts/SKILL.md
+  - vaos-common-skills/va-skill-creator/SKILL.md
+  - vaos-common-skills/va-tools-creator/SKILL.md

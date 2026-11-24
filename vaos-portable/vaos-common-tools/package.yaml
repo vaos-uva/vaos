@@ -1,0 +1,29 @@
+# Package: va-tools — package manifest (module: split-to-packages)
+id: va-tools
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: tools
+description: "VA base tools (registry reader, unit validator, loaders, glagol, kstar)."
+provides:
+  - va-tools
+requires:
+  - va-skills
+  - va-schemas
+  - va-foundation
+files:
+  - vaos-common-tools/package.yaml
+  - vaos-common-tools/package.yaml
+  - vaos-common-tools/base-tools.yaml
+  - vaos-common-tools/tools/glagol.sh
+  - vaos-common-tools/tools/glagol-level-2-demo.sh
+  - vaos-common-tools/tools/kstar.sh
+  - vaos-common-tools/tools/kstar-formal.sh
+  - vaos-common-tools/tools/kstar-tests.sh
+  - vaos-common-tools/tools/m2m-dev-root-cli.sh
+  - vaos-common-tools/tools/va-registry-reader.sh
+  - vaos-common-tools/tools/va-shell-runner.sh
+  - vaos-common-tools/tools/va-skill-loader.sh
+  - vaos-common-tools/tools/va-template-processor.sh
+  - vaos-common-tools/tools/va-unit-validator.sh

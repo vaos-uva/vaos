@@ -1,0 +1,21 @@
+# Package: va-runners — package manifest (module: split-to-packages)
+id: va-runners
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: runners
+description: "VA unified runners (skill, pipeline, shell)."
+provides:
+  - va-runners
+requires:
+  - va-skills
+  - va-tools
+  - va-foundation
+files:
+  - vaos-common-runners/package.yaml
+  - vaos-common-runners/package.yaml
+  - vaos-common-runners/unified-runners.yaml
+  - vaos-common-runners/runners/va-skill-runner.sh
+  - vaos-common-runners/runners/va-pipeline-runner.sh
+  - vaos-common-runners/runners/va-shell-runner.sh

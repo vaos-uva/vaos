@@ -1,0 +1,18 @@
+# Package: va-formalism — package manifest (module: split-to-packages)
+id: va-formalism
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: formalism
+description: "cavformalism: 5 layer formalisms + K* kernel, formal grammar, notation, r01..r13 bindings."
+provides:
+  - cavformalism
+requires:
+  - va-foundation
+files:
+  - vaos-formalism/package.yaml
+  - vaos-formalism/package.yaml
+  - vaos-formalism/formalism.yaml
+  - vaos-formalism/formal-grammar.bnf
+  - vaos-formalism/formalism-check.sh

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaos://schemas/package-schema",
+  "title": "VAOS Package Schema",
+  "description": "Validates vaos-portable/<module>/package.yaml — package boundary manifests for the vaos-portable package split.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string" },
+    "version": { "type": "string" },
+    "kind": { "type": "string", "const": "package" },
+    "layer": { "type": "string" },
+    "domain": { "type": "string" },
+    "description": { "type": "string" },
+    "provides": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "requires": { "type": "array", "items": { "type": "string" }, "minItems": 0 },
+    "files": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "required": ["id", "version", "kind", "provides", "files"],
+  "additionalProperties": true
+}

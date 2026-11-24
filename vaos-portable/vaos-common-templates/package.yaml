@@ -1,0 +1,17 @@
+# Package: va-templates — package manifest (module: split-to-packages)
+id: va-templates
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: templates
+description: "VA domain/template definitions."
+provides:
+  - va-templates
+requires:
+  - va-schemas
+files:
+  - vaos-common-templates/package.yaml
+  - vaos-common-templates/package.yaml
+  - vaos-common-templates/domain-definition.template.yaml
+  - vaos-common-templates/template-definition.template.yaml

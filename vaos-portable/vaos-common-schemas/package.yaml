@@ -1,0 +1,21 @@
+# Package: va-schemas — package manifest (module: split-to-packages)
+id: va-schemas
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: schemas
+description: "VA schemas: skill, registry, domain-index, foundation, formalism."
+provides:
+  - va-schemas
+requires:
+  - va-foundation
+  - va-formalism
+files:
+  - vaos-common-schemas/package.yaml
+  - vaos-common-schemas/package-schema.yaml
+  - vaos-common-schemas/domain-index-schema.yaml
+  - vaos-common-schemas/formalism-schema.yaml
+  - vaos-common-schemas/foundation-schema.yaml
+  - vaos-common-schemas/registry-schema.yaml
+  - vaos-common-schemas/skill-schema.yaml

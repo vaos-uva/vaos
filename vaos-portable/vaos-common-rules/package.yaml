@@ -1,0 +1,18 @@
+# Package: va-rules — package manifest (module: split-to-packages)
+id: va-rules
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: rules
+description: "VA governance rules r01..r13 + executable r13 runtime."
+provides:
+  - va-rules
+requires:
+  - va-foundation
+  - va-formalism
+files:
+  - vaos-common-rules/package.yaml
+  - vaos-common-rules/package.yaml
+  - vaos-common-rules/rules.yaml
+  - vaos-common-rules/va-rules-executor.sh

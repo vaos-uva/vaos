@@ -1,0 +1,20 @@
+# Package: va-patterns — package manifest (module: split-to-packages)
+id: va-patterns
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: patterns
+description: "VA pattern definitions (linear/multiline SSSW/WSSSW scanners)."
+provides:
+  - va-patterns
+requires:
+  - va-foundation
+  - va-formalism
+  - va-rules
+files:
+  - vaos-common-patterns/package.yaml
+  - vaos-common-patterns/package.yaml
+  - vaos-common-patterns/patterns.yaml
+  - vaos-common-patterns/scanners/va-linear-scan.sh
+  - vaos-common-patterns/scanners/va-multiline-scan.sh

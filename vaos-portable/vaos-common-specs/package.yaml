@@ -1,0 +1,19 @@
+# Package: va-specs — package manifest (module: split-to-packages)
+id: va-specs
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: specs
+description: "VA specs: K* kernel docs, symbolic template machine."
+provides:
+  - va-specs
+requires:
+  - va-foundation
+  - va-formalism
+files:
+  - vaos-common-specs/package.yaml
+  - vaos-common-specs/package.yaml
+  - vaos-common-specs/kstar.generated-example.md
+  - vaos-common-specs/kstar.symbolic-self-rewrite-kernel.md
+  - vaos-common-specs/ozco.uva.symbolic-template-machine.yaml

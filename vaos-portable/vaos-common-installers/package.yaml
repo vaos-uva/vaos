@@ -1,0 +1,25 @@
+# Package: va-installers — package manifest (module: split-to-packages)
+id: va-installers
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: installers
+description: "VA portable installers (workspace, playwright, scout, runtime manager, lib)."
+provides:
+  - va-installers
+requires:
+  - va-tools
+  - va-runners
+  - va-foundation
+  - va-formalism
+files:
+  - vaos-common-installers/package.yaml
+  - vaos-common-installers/package.yaml
+  - vaos-common-installers/installer-requirements.yaml
+  - vaos-common-installers/playwright-cli.sh
+  - vaos-common-installers/runtimes/runtimes.yaml
+  - vaos-common-installers/runtimes/vaos-runtime-manager.sh
+  - vaos-common-installers/scout-scanner-analyzer-cli.sh
+  - vaos-common-installers/vaos-common-lib.sh
+  - vaos-common-installers/workspace-cli.sh

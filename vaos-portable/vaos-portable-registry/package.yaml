@@ -1,0 +1,27 @@
+# Package: va-registry — package manifest (module: split-to-packages)
+id: va-registry
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: registry
+description: "VA portable registry (workspace + component indexes)."
+provides:
+  - va-registry
+requires:
+  - va-foundation
+  - va-formalism
+  - va-rules
+  - va-skills
+  - va-schemas
+  - va-templates
+  - va-patterns
+  - va-installers
+  - va-runners
+  - va-tools
+  - va-standards
+  - va-specs
+files:
+  - vaos-portable-registry/package.yaml
+  - vaos-portable-registry/package.yaml
+  - vaos-portable-registry/registry.yaml

@@ -14,6 +14,7 @@ FOUNDATION="$PORTABLE/vaos-foundation/foundation.yaml"
 FOUNDATION_CHECK="$PORTABLE/vaos-foundation/foundation-check.sh"
 FORMALISM="$PORTABLE/vaos-formalism/formalism.yaml"
 FORMALISM_CHECK="$PORTABLE/vaos-formalism/formalism-check.sh"
+PACKAGES_CHECK="$PORTABLE/packages/packages-check.sh"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -32,6 +33,7 @@ Commands:
   inspect   Inspect repo structure + tool registry consistency; shows OK when healthy
   foundation, Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom)
   formalisms Verify the cavformalism set (5 layer formalisms + K* kernel, BNF grammar, r01..r13 bindings)
+  packages   Verify the vaos-portable package split (15 packages, deps, coverage)
   tools     List agent tools registered in base-tools.yaml (with file status)
   skills    List agent skills under vaos-common-skills/ (with SKILL.md status)
   test      Run tool selftest suites (kstar-tests + glagol selftest)
@@ -123,6 +125,17 @@ cmd_inspect() {
     miss "vaos-formalism/formalism.yaml"
   fi
 
+  # 7. packages: package split (15 packages, requires acyclic, coverage complete)
+  if [ -f "$PACKAGES_CHECK" ]; then
+    if sh "$PACKAGES_CHECK" >/dev/null 2>&1; then
+      ok "vaos-portable/packages: package split valid (15 packages)"
+    else
+      miss "vaos-portable/packages: packages-check.sh failed (run: ./vaos-cli.sh packages)"
+    fi
+  else
+    miss "vaos-portable/packages/packages-check.sh"
+  fi
+
   if [ "$FAIL" -eq 0 ]; then
     out "${GREEN}[inspect] OK${NC} vaos repo healthy (structure + registry consistent)"
     return 0
@@ -194,6 +207,16 @@ cmd_formalisms() {
   sh "$FORMALISM_CHECK" "${1:-all}"
 }
 
+# ---- packages ----
+cmd_packages() {
+  if [ ! -f "$PACKAGES_CHECK" ]; then
+    out "${RED}[packages]${NC} not found: $PACKAGES_CHECK" >&2
+    return 1
+  fi
+  out "${GREEN}[packages]${NC} vaos-portable package split — 15 packages · deps acyclic · coverage complete"
+  sh "$PACKAGES_CHECK" "${1:-all}"
+}
+
 # ---- test ----
 cmd_test() {
   FAIL=0
@@ -222,6 +245,7 @@ case "$COMMAND" in
   inspect)         cmd_inspect ;;
   foundation)      shift; cmd_foundation "${1:-all}" ;;
   formalisms)      shift; cmd_formalisms "${1:-all}" ;;
+  packages)        shift; cmd_packages "${1:-all}" ;;
   tools)           cmd_tools ;;
   skills)          cmd_skills ;;
   test)            cmd_test ;;

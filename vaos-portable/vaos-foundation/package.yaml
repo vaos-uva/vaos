@@ -1,0 +1,16 @@
+# Package: va-foundation — package manifest (module: split-to-packages)
+id: va-foundation
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: foundation
+description: "cavfoundation_stack: 6 grounded layers, 6 principles, universe chain, terminal dom(U, T), kernel language lock."
+provides:
+  - cavfoundation_stack
+requires:
+files:
+  - vaos-foundation/package.yaml
+  - vaos-foundation/package.yaml
+  - vaos-foundation/foundation.yaml
+  - vaos-foundation/foundation-check.sh

@@ -33,6 +33,7 @@ Commands:
   rules              Show governance rules (rules.yaml)
   foundation        Verify the cavfoundation_stack (6 layers, 6 principles, chain, dom, kernel languages)
   formalisms        Verify the cavformalism set (6 formalisms, BNF grammar, r01..r13 bindings)
+  packages          Verify the vaos-portable package split (15 packages, deps, coverage)
   check              Scan .yaml files for \$schema ref to .schema.yaml
   validate           Validate .yaml files against their JSON Schema
   schema             Show schema requirements
@@ -99,6 +100,11 @@ cmd_foundation() {
 cmd_formalisms() {
   out "${GREEN}[formalisms]${NC} cavformalism — 6 formalisms · BNF grammar · r01..r13 bindings"
   sh "$PORTABLE_ROOT/vaos-formalism/formalism-check.sh" "${1:-all}"
+}
+
+cmd_packages() {
+  out "${GREEN}[packages]${NC} vaos-portable package split — 15 packages · deps acyclic · coverage complete"
+  sh "$PORTABLE_ROOT/packages/packages-check.sh" "${1:-all}"
 }
 
 cmd_check() {
@@ -173,6 +179,7 @@ case "$COMMAND" in
   rules)             cmd_rules ;;
   foundation)        shift; cmd_foundation "${1:-all}" ;;
   formalisms)        shift; cmd_formalisms "${1:-all}" ;;
+  packages)          shift; cmd_packages "${1:-all}" ;;
   check)             cmd_check ;;
   validate)          cmd_validate ;;
   schema)            cmd_schema ;;

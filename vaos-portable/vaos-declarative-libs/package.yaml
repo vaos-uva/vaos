@@ -1,0 +1,17 @@
+# Package: va-declarative-libs — declarative definitions library
+id: va-declarative-libs
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: declarative-libs
+description: "VA declarative libs — formalized, abstract, symbolic, unicode, UTF-8 defined declarative definitions (formalisms + notations) shared across foundation/formalism consumers."
+provides:
+  - va-declarative-libs
+requires:
+  - va-foundation
+  - va-formalism
+files:
+  - vaos-declarative-libs/package.yaml
+  - vaos-declarative-libs/package.yaml
+  - vaos-declarative-libs/package.yaml

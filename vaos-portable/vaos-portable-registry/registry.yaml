@@ -38,6 +38,180 @@ formalism:
       - vaos-formalism/formal-grammar.bnf
       - vaos-formalism/formalism-check.sh
 
+packages:
+  va-portable:
+    identity: va-portable
+    description: "VAOS Portable distribution bundle (entry CLIs + configs + packages checker)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-portable
+    requires:
+      - va-foundation
+      - va-formalism
+      - va-skills
+      - va-tools
+      - va-runners
+      - va-rules
+      - va-schemas
+      - va-specs
+      - va-standards
+      - va-templates
+      - va-patterns
+      - va-installers
+      - va-registry
+  va-foundation:
+    identity: va-foundation
+    description: "cavfoundation_stack: 6 grounded layers, 6 principles, universe chain, terminal dom(U, T), kernel language lock."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-foundation
+    requires:
+  va-formalism:
+    identity: va-formalism
+    description: "cavformalism: 5 layer formalisms + K* kernel, formal grammar, notation, r01..r13 bindings."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-formalism
+      - cavformalism
+    requires:
+      - va-foundation
+  va-declarative-libs:
+    identity: va-declarative-libs
+    description: "VA declarative libs — formalized, abstract, symbolic, unicode, UTF-8 definitions."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-declarative-libs
+    requires:
+      - va-foundation
+      - va-formalism
+  va-rules:
+    identity: va-rules
+    description: "VA governance rules r01..r13 + executable r13 runtime."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-rules
+    requires:
+      - va-foundation
+      - va-formalism
+  va-skills:
+    identity: va-skills
+    description: "VA agent skills (base, experts, creators, tools-creator)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-skills
+    requires:
+      - va-rules
+      - va-schemas
+  va-tools:
+    identity: va-tools
+    description: "VA base tools (registry reader, unit validator, loaders, glagol, kstar)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-tools
+    requires:
+      - va-skills
+      - va-schemas
+      - va-foundation
+  va-runners:
+    identity: va-runners
+    description: "VA unified runners (skill, pipeline, shell)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-runners
+    requires:
+      - va-skills
+      - va-tools
+      - va-foundation
+  va-schemas:
+    identity: va-schemas
+    description: "VA schemas: skill, registry, domain-index, foundation, formalism, package."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-schemas
+    requires:
+      - va-foundation
+      - va-formalism
+  va-specs:
+    identity: va-specs
+    description: "VA specs: K* kernel docs, symbolic template machine."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-specs
+    requires:
+      - va-foundation
+      - va-formalism
+  va-standards:
+    identity: va-standards
+    description: "VA naming standards."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-standards
+    requires:
+      - va-foundation
+  va-templates:
+    identity: va-templates
+    description: "VA domain/template definitions."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-templates
+    requires:
+      - va-schemas
+  va-patterns:
+    identity: va-patterns
+    description: "VA pattern definitions (linear/multiline SSSW/WSSSW scanners)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-patterns
+    requires:
+      - va-foundation
+      - va-formalism
+      - va-rules
+  va-installers:
+    identity: va-installers
+    description: "VA portable installers (workspace, playwright, scout, runtime manager, lib)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-installers
+    requires:
+      - va-tools
+      - va-runners
+      - va-foundation
+      - va-formalism
+  va-registry:
+    identity: va-registry
+    description: "VA portable registry (workspace + component indexes)."
+    version: "1.0.0"
+    kind: package
+    provides:
+      - va-registry
+    requires:
+      - va-foundation
+      - va-formalism
+      - va-rules
+      - va-skills
+      - va-schemas
+      - va-templates
+      - va-patterns
+      - va-installers
+      - va-runners
+      - va-tools
+      - va-standards
+      - va-specs
+
 skills:
   va-base:
     identity: va-base
@@ -154,6 +328,10 @@ schemas:
     identity: formalism-schema
     path: vaos-common-schemas/formalism-schema.yaml
     validation: formalism (cavformalism) + K* kernel formalisms
+  package-schema:
+    identity: package-schema
+    path: vaos-common-schemas/package-schema.yaml
+    validation: package manifests (vaos-portable/**/package.yaml)
 
 templates:
   domain-definition:

@@ -1,0 +1,16 @@
+# Package: va-standards — package manifest (module: split-to-packages)
+id: va-standards
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: standards
+description: "VA naming standards."
+provides:
+  - va-standards
+requires:
+  - va-foundation
+files:
+  - vaos-common-standards/package.yaml
+  - vaos-common-standards/package.yaml
+  - vaos-common-standards/naming-standards.yaml

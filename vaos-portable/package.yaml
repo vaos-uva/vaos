@@ -1,0 +1,33 @@
+# Package: va-portable — package manifest (module: split-to-packages)
+id: va-portable
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: portable
+description: "VAOS Portable distribution bundle (entry CLIs + configs + packages checker)."
+provides:
+  - vaos-portable
+requires:
+  - va-foundation
+  - va-formalism
+  - va-skills
+  - va-tools
+  - va-runners
+  - va-rules
+  - va-schemas
+  - va-specs
+  - va-standards
+  - va-templates
+  - va-patterns
+  - va-installers
+  - va-registry
+files:
+  - package.yaml
+  - package.yaml
+  - dir-config.yaml
+  - vaos-manifest.yaml
+  - vaos-self-definition.yaml
+  - vaos-portable-cli.sh
+  - vaos-portable-install.sh
+  - packages/packages-check.sh
