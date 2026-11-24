@@ -1,0 +1,19 @@
+$schema: "vaos://schemas/declarative-definitions-schema"
+apiVersion: vaos-portable/v1
+kind: DeclarativeDefinitions
+metadata:
+  id: va-base-declarative-definitions
+  name: va-base-declarative-definitions
+  version: "1.0.0"
+  layer: COMPONENTS
+  domain: declarative-definitions
+  owner: Senior.Anatoly
+  status: defined
+spec:
+  base_items_without_definitions: true
+  formal_definitions: []
+  items:
+    - id: va-base-dd-001
+      kind: declarative
+      statement: "Base declarative items declare what holds without a formal definition."
+      formal: null

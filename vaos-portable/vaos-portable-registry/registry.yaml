@@ -38,6 +38,35 @@ formalism:
       - vaos-formalism/formal-grammar.bnf
       - vaos-formalism/formalism-check.sh
 
+declarative-definitions:
+  va-base-declarative-definitions:
+    identity: va-base-declarative-definitions
+    description: Base declarative definitions — declarative items without formal definitions.
+    path: vaos-base-declarative-definitions/declarative-definitions.yaml
+    executable: vaos-base-declarative-definitions/declarative-definitions-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: declarative-definitions
+    base_items_without_definitions: true
+    formal_definitions: 0
+    files:
+      - vaos-base-declarative-definitions/declarative-definitions.yaml
+      - vaos-base-declarative-definitions/declarative-definitions-check.sh
+
+abstract-loader:
+  va-abstract-loader:
+    identity: va-abstract-loader
+    description: Abstract VA loader — .load(declarations) -> ctx.
+    path: vaos-abstract-loader/abstract-loader.sh
+    executable: vaos-abstract-loader/abstract-loader-check.sh
+    version: "1.0.0"
+    owner: Senior.Anatoly
+    domain: abstract-loader
+    interface: ".load(declarations) -> ctx"
+    files:
+      - vaos-abstract-loader/abstract-loader.sh
+      - vaos-abstract-loader/abstract-loader-check.sh
+
 packages:
   va-portable:
     identity: va-portable
@@ -49,6 +78,7 @@ packages:
     requires:
       - va-foundation
       - va-formalism
+      - va-declarative-defs
       - va-skills
       - va-tools
       - va-runners
@@ -60,6 +90,30 @@ packages:
       - va-patterns
       - va-installers
       - va-registry
+  va-base-declarative-definitions:
+    identity: va-base-declarative-definitions
+    description: Base declarative definitions — declarative items without formal definitions.
+    version: "1.0.0"
+    kind: package
+    requires:
+      - va-foundation
+    files:
+      - vaos-base-declarative-definitions/package.yaml
+      - vaos-base-declarative-definitions/declarative-definitions.yaml
+      - vaos-base-declarative-definitions/declarative-definitions-check.sh
+
+  va-abstract-loader:
+    identity: va-abstract-loader
+    description: Abstract VA loader — .load(declarations) -> ctx.
+    version: "1.0.0"
+    kind: package
+    requires:
+      - va-base-declarative-definitions
+    files:
+      - vaos-abstract-loader/package.yaml
+      - vaos-abstract-loader/abstract-loader.sh
+      - vaos-abstract-loader/abstract-loader-check.sh
+
   va-foundation:
     identity: va-foundation
     description: "cavfoundation_stack: 6 grounded layers, 6 principles, universe chain, terminal dom(U, T), kernel language lock."
@@ -332,6 +386,10 @@ schemas:
     identity: package-schema
     path: vaos-common-schemas/package-schema.yaml
     validation: package manifests (vaos-portable/**/package.yaml)
+  declarative-definitions-schema:
+    identity: declarative-definitions-schema
+    path: vaos-common-schemas/declarative-definitions-schema.yaml
+    validation: base declarative definitions (va-base-declarative-definitions)
 
 templates:
   domain-definition:

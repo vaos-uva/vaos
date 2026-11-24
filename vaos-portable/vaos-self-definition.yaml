@@ -27,6 +27,8 @@ common:
   patterns_dir: vaos-common-patterns
   foundation_dir: vaos-foundation
   formalism_dir: vaos-formalism
+  declarative_defs: vaos-base-declarative-definitions
+  abstract_loader: vaos-abstract-loader
   common_lib: vaos-common-installers/vaos-common-lib.sh
 
 components:
@@ -34,6 +36,10 @@ components:
     - va-foundation
   formalism:
     - va-formalism
+  declarative-definitions:
+    - va-base-declarative-definitions
+  abstract-loader:
+    - va-abstract-loader
   skills:
     - va-base
     - va-skill-creator

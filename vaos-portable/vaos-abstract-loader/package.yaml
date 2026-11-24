@@ -1,0 +1,16 @@
+# Package: va-abstract-loader — package manifest (module: split-to-packages)
+id: va-abstract-loader
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: abstract-loader
+description: "Abstract VA loader — .load(declarations) -> ctx."
+provides:
+  - va-abstract-loader
+requires:
+  - va-base-declarative-definitions
+files:
+  - vaos-abstract-loader/package.yaml
+  - vaos-abstract-loader/abstract-loader.sh
+  - vaos-abstract-loader/abstract-loader-check.sh

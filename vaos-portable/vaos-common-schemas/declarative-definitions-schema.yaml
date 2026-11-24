@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaos://schemas/declarative-definitions-schema",
+  "title": "VAOS Declarative Definitions Schema",
+  "description": "Validates vaos-base-declarative-definitions/declarative-definitions.yaml — base declarative items are declarative-only (no formal definitions).",
+  "type": "object",
+  "properties": {
+    "apiVersion": { "type": "string", "const": "vaos-portable/v1" },
+    "kind": { "type": "string", "const": "DeclarativeDefinitions" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "const": "va-base-declarative-definitions" },
+        "version": { "type": "string" },
+        "layer": { "type": "string" },
+        "domain": { "type": "string", "const": "declarative-definitions" },
+        "owner": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "version", "domain", "status"]
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "base_items_without_definitions": { "type": "boolean", "const": true },
+        "formal_definitions": { "type": "array", "items": { "type": "object" } },
+        "items": { "type": "array", "minItems": 1, "items": { "type": "object" } }
+      },
+      "required": ["base_items_without_definitions", "formal_definitions", "items"]
+    }
+  },
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": true
+}

@@ -1,0 +1,16 @@
+# Package: va-base-declarative-definitions — package manifest (module: split-to-packages)
+id: va-base-declarative-definitions
+version: "1.0.0"
+kind: package
+$schema: "vaos://schemas/package-schema"
+layer: COMPONENTS
+domain: declarative-definitions
+description: "Base declarative definitions — declarative items without formal definitions."
+provides:
+  - va-base-declarative-definitions
+requires:
+  - va-foundation
+files:
+  - vaos-base-declarative-definitions/package.yaml
+  - vaos-base-declarative-definitions/declarative-definitions.yaml
+  - vaos-base-declarative-definitions/declarative-definitions-check.sh
