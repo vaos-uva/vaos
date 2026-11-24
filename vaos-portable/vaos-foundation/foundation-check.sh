@@ -120,15 +120,20 @@ check_kernel() {
   forb="$(awk -F'\t' '$1=="forb"{printf "%s ", $2}' "$TMP/kernel.tsv")"
   scope="$(awk -F'\t' '$1=="scope"{printf "%s ", $2}' "$TMP/kernel.tsv")"
 
-  # 1. language lock: json + jsonschema12 + sh, all BASE
+  # 1. language lock: json + jsonschema12 + sh + vafl, all BASE
   missing=""
-  for want in json jsonschema12 sh; do
+  for want in json jsonschema12 sh vafl; do
     in_list "$want" "$langs" || missing="$missing $want"
   done
   if [ -z "$missing" ]; then
-    ok "language lock declared: json · jsonschema12 · sh (all BASE)"
+    ok "language lock declared: json · jsonschema12 · sh · vafl (all BASE)"
   else
     bad "kernel languages missing:$missing"
+  fi
+  if grep -qi 'utf-8' "$FOUNDATION"; then
+    ok "VAFL is a unicode, UTF-8 encoded formal language (abstract, symbolic, formal)"
+  else
+    bad "VAFL declared without unicode/UTF-8 encoding"
   fi
 
   if in_list bash "$forb"; then

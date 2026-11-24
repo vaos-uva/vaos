@@ -91,6 +91,10 @@ spec:
         role: runtime
         status: BASE
         form: "POSIX sh (IEEE 1003.1) — the only executable dialect in the kernel"
+      - id: vafl
+        role: formal
+        status: BASE
+        form: "VAFL — the formal, abstract, symbolic, unicode, UTF-8 defined language of the VA stack; layer notations ∈ / ⟨⟩ / → / ::= / ⟼ / K are UTF-8 encoded"
     forbidden:
       - id: bash
         role: runtime

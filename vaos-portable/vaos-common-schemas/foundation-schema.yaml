@@ -74,11 +74,11 @@
             "statement": { "type": "string", "minLength": 1 },
             "languages": {
               "type": "array",
-              "minItems": 3,
+              "minItems": 4,
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": { "type": "string", "enum": ["json", "jsonschema12", "sh"] },
+                  "id": { "type": "string", "enum": ["json", "jsonschema12", "sh", "vafl"] },
                   "role": { "type": "string", "enum": ["data", "validation", "runtime"] },
                   "status": { "type": "string", "enum": ["BASE", "OPTIONAL", "RESTRICTED", "AVOID"] },
                   "form": { "type": "string", "minLength": 1 }
